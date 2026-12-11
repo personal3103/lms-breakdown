@@ -1,5 +1,7 @@
 # LMS Breakdown (v2.0.1)
 
+![LMS Breakdown Banner](assets/banner.jpg)
+
 Extension Manifest V3 cho Microsoft Edge / Google Chrome hỗ trợ tự động hoàn thành trọn bộ 3 chặng học tập (**Video → Bài đọc → Trắc nghiệm → Chuyển bài**) trên `lms-student.rikkei.edu.vn`, tích hợp sẵn **CORS bridge cho 9Router** và bảng theo dõi trực quan ngay trên trang.
 
 ---
