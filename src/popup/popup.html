@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LMS Breakdown</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <h1 class="brand-title">LMS Breakdown</h1>
+        </div>
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="btn-pin-ui"
+            class="btn-pin"
+            aria-label="Ghim bảng điều khiển trên mọi trang"
+            aria-pressed="false"
+            title="Ghim UI trên trang LMS (bấm ra ngoài không bị tắt)"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="17" x2="12" y2="22"></line>
+              <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V5h1a1 1 0 0 0 0-2H8a1 1 0 0 0 0 2h1v5.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17z"></path>
+            </svg>
+          </button>
+          <span class="version">v2.0.1</span>
+        </div>
+      </header>
+
+      <main class="panel">
+        <section class="card" aria-label="Chế độ tự động">
+          <div class="toggle-row">
+            <div class="toggle-meta">
+              <span class="toggle-title">Tự động chạy LMS</span>
+              <span class="toggle-desc">Tự xử lý Video, Bài đọc và Quiz khi chuyển trang</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-auto-enabled" aria-label="Tự động chạy LMS" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="toggle-row">
+            <div class="toggle-meta">
+              <span class="toggle-title">Bật CORS tự động</span>
+              <span class="toggle-desc">Định tuyến 9Router qua background service worker</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-auto-cors" aria-label="Bật CORS tự động" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="toggle-row">
+            <div class="toggle-meta">
+              <span class="toggle-title">Ghim UI trên trang LMS</span>
+              <span class="toggle-desc">Giữ bảng điều khiển nổi trên rikkei.edu.vn, không tự tắt</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-pinned-ui" aria-label="Ghim UI trên mọi trang" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Cấu hình 9Router">
+          <div class="field">
+            <label class="field-label" for="input-base-url">9Router Base URL</label>
+            <input
+              id="input-base-url"
+              type="url"
+              class="input"
+              placeholder="http://localhost:20128/v1"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="input-api-key">API Key 9Router</label>
+            <div class="input-group">
+              <input
+                id="input-api-key"
+                type="password"
+                class="input"
+                placeholder="sk-..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button
+                type="button"
+                id="btn-toggle-key"
+                class="btn-icon"
+                aria-label="Hiện hoặc ẩn API key"
+                title="Hiện/ẩn API key"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="select-model">Combo / Model</label>
+            <div class="model-row">
+              <select id="select-model" class="select" aria-label="Chọn combo hoặc model">
+                <option value="">Chưa đồng bộ model</option>
+              </select>
+              <button type="button" id="btn-sync" class="btn-primary">
+                <svg class="btn-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                <span>Sync</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          Sẵn sàng hoạt động trên lms-student.rikkei.edu.vn
+        </div>
+      </main>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

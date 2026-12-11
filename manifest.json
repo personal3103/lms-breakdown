@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "LMS Breakdown",
+  "version": "2.0.1",
+  "description": "Tự động hoàn thành Video, Bài đọc và Trắc nghiệm LMS qua 9Router AI với CORS proxy và bảng điều khiển ghim mọi trang.",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "LMS Breakdown",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.rikkei.edu.vn/*"
+      ],
+      "js": [
+        "src/content/page-bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.rikkei.edu.vn/*"
+      ],
+      "js": [
+        "src/content/lms-shared.js",
+        "src/content/lms-inspector.js",
+        "src/content/lms-video.js",
+        "src/content/lms-reading.js",
+        "src/content/lms-quiz.js",
+        "src/content/auto-runner.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.rikkei.edu.vn/*"
+      ],
+      "js": [
+        "src/content/pinned-panel.js"
+      ],
+      "all_frames": false,
+      "run_at": "document_idle"
+    }
+  ]
+}
