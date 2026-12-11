@@ -6,6 +6,14 @@ Extension Manifest V3 cho Microsoft Edge / Google Chrome hỗ trợ tự động
 
 ---
 
+## Demo
+
+[![LMS Breakdown Demo (10s)](assets/demo.gif)](https://youtu.be/BBPf10vLkXY)
+
+> [Xem video demo chi tiết trên YouTube](https://youtu.be/BBPf10vLkXY)
+
+---
+
 ## Tính năng chính (v2.0.1)
 
 ### 1. Chặng Video (Không tốn token AI)
