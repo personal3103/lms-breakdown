@@ -4,7 +4,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   const toggleAutoEnabled = document.getElementById("toggle-auto-enabled");
   const toggleAutoCors = document.getElementById("toggle-auto-cors");
   const togglePinnedUi = document.getElementById("toggle-pinned-ui");
+  const toggleUnlockSeek = document.getElementById("toggle-unlock-seek");
+  const toggleDebugLog = document.getElementById("toggle-debug-log");
+  const binStatsLine = document.getElementById("bin-stats-line");
+  const btnScanAnswers = document.getElementById("btn-scan-answers");
+  const btnExportLog = document.getElementById("btn-export-log");
+  const btnClearBin = document.getElementById("btn-clear-bin");
+  const btnExportAnswers = document.getElementById("btn-export-answers");
+  const binModal = document.getElementById("bin-modal");
+  const binModalList = document.getElementById("bin-modal-list");
+  const chkBinAll = document.getElementById("chk-bin-all");
+  const btnBinDelete = document.getElementById("btn-bin-delete");
+  const btnBinCancel = document.getElementById("btn-bin-cancel");
+  const btnBinCloseX = document.getElementById("btn-bin-close-x");
   const btnPinUi = document.getElementById("btn-pin-ui");
+  const btnOpenDocs = document.getElementById("btn-open-docs");
   const inputBaseUrl = document.getElementById("input-base-url");
   const inputApiKey = document.getElementById("input-api-key");
   const btnToggleKey = document.getElementById("btn-toggle-key");
@@ -101,11 +115,65 @@ document.addEventListener("DOMContentLoaded", async () => {
     setBanner(active ? "Đã ghim UI trên trang rikkei.edu.vn." : "Đã bỏ ghim UI nổi.", active ? "ok" : "");
   }
 
+  async function refreshBinStats() {
+    const resp = await sendBg({ type: "LMS_BD_ANSWERS_STATS" }).catch(() => null);
+    if (resp?.ok && binStatsLine) {
+      binStatsLine.textContent = `Bin: ${resp.binCount} bài · Kho đáp án: ${resp.answerLessons} bài (${resp.answerQuestions} câu)`;
+    }
+  }
+
+  function closeBinModal() {
+    binModal.hidden = true;
+  }
+
+  async function openBinModal() {
+    const resp = await sendBg({ type: "LMS_BD_LOG_LIST" }).catch((e) => ({ ok: false, error: e.message }));
+    if (!resp?.ok) {
+      setBanner(`Lỗi đọc Bin: ${resp?.error || "Không rõ"}`, "err");
+      return;
+    }
+    const items = resp.items || [];
+    while (binModalList.firstChild) binModalList.removeChild(binModalList.firstChild);
+    chkBinAll.checked = false;
+
+    if (items.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "modal-empty";
+      empty.textContent = "Bin đang trống (chưa có log bài học nào).";
+      binModalList.appendChild(empty);
+      btnBinDelete.disabled = true;
+    } else {
+      btnBinDelete.disabled = false;
+      items.forEach((it) => {
+        const label = document.createElement("label");
+        label.className = "bin-item";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.value = it.lessonId;
+        chk.className = "bin-item-chk";
+        const meta = document.createElement("div");
+        meta.className = "bin-item-meta";
+        const title = document.createElement("div");
+        title.className = "bin-item-title";
+        title.textContent = [it.sessionLabel, it.lessonName].filter(Boolean).join(" — ") || it.lessonId;
+        const sub = document.createElement("div");
+        sub.className = "bin-item-sub";
+        sub.textContent = `${it.apiCallCount} API · ${it.eventCount} event${it.errorCount ? ` · ${it.errorCount} lỗi` : ""}`;
+        meta.append(title, sub);
+        label.append(chk, meta);
+        binModalList.appendChild(label);
+      });
+    }
+    binModal.hidden = false;
+  }
+
   const initResp = await sendBg({ type: "LMS_BD_GET_CONFIG" }).catch(() => null);
   if (initResp?.ok && initResp.config) {
     const cfg = initResp.config;
     toggleAutoEnabled.checked = cfg.autoEnabled !== false;
     toggleAutoCors.checked = cfg.autoCors !== false;
+    toggleUnlockSeek.checked = cfg.unlockVideoSeek !== false;
+    toggleDebugLog.checked = cfg.debugLogEnabled !== false;
     syncPinStateUI(cfg.pinnedUI);
     inputBaseUrl.value = cfg.baseUrl || "http://localhost:20128/v1";
     inputApiKey.value = cfg.apiKey || "";
@@ -114,6 +182,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       syncModels(true);
     }
   }
+  refreshBinStats();
 
   const stored = await chrome.storage.local.get(["runtimeStatus"]).catch(() => ({}));
   if (stored?.runtimeStatus?.text) {
@@ -138,6 +207,125 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   togglePinnedUi.addEventListener("change", () => {
     setPinnedMode(togglePinnedUi.checked);
+  });
+
+  toggleUnlockSeek.addEventListener("change", () => {
+    savePatch({ unlockVideoSeek: toggleUnlockSeek.checked });
+    setBanner(
+      toggleUnlockSeek.checked ? "Đã bật mở khóa tua Video." : "Đã tắt mở khóa tua Video.",
+      toggleUnlockSeek.checked ? "ok" : "warn",
+    );
+  });
+
+  toggleDebugLog.addEventListener("change", () => {
+    savePatch({ debugLogEnabled: toggleDebugLog.checked });
+    setBanner(
+      toggleDebugLog.checked ? "Đã bật lưu log vào Bin." : "Đã tắt lưu log vào Bin.",
+      toggleDebugLog.checked ? "ok" : "warn",
+    );
+  });
+
+  btnOpenDocs.addEventListener("click", () => {
+    sendBg({ type: "LMS_BD_OPEN_DOCS" }).catch(() => {});
+  });
+
+  btnScanAnswers.addEventListener("click", async () => {
+    btnScanAnswers.disabled = true;
+    try {
+      const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+      const tab = tabs?.[0];
+      if (!tab?.id || !/rikkei\.edu\.vn/i.test(tab.url || "")) {
+        setBanner("Hãy mở một trang khóa học/bài học trên rikkei.edu.vn để quét.", "warn");
+        return;
+      }
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => window.postMessage({ source: "LMS_BD_START_SCAN", mode: "course" }, "*"),
+      });
+      setBanner("Đang quét đáp án các bài đã mở trong khóa học (xem tiến độ trên trang)...", "ok");
+    } catch (e) {
+      setBanner(`Lỗi quét đáp án: ${e.message}`, "err");
+    } finally {
+      btnScanAnswers.disabled = false;
+      refreshBinStats();
+    }
+  });
+
+  btnExportLog.addEventListener("click", async () => {
+    btnExportLog.disabled = true;
+    setBanner("Đang tải hàng loạt log trong Bin...", "");
+    try {
+      const resp = await sendBg({ type: "LMS_BD_LOG_EXPORT_ALL" });
+      if (!resp?.ok) throw new Error(resp?.error || "Xuất Bin thất bại");
+      if (resp.total === 0) {
+        setBanner("Bin đang trống, chưa có log để tải.", "warn");
+        return;
+      }
+      const okCount = resp.exported?.length || 0;
+      const failCount = resp.failed?.length || 0;
+      setBanner(
+        failCount > 0
+          ? `Đã tải ${okCount} file từ Bin, lỗi ${failCount}: ${resp.failed[0].error}`
+          : `Đã tải ${okCount} file log từ Bin vào Downloads/bin/.`,
+        failCount > 0 ? "warn" : "ok",
+      );
+    } catch (e) {
+      setBanner(`Lỗi tải Bin: ${e.message}`, "err");
+    } finally {
+      btnExportLog.disabled = false;
+      refreshBinStats();
+    }
+  });
+
+  btnClearBin.addEventListener("click", () => {
+    openBinModal();
+  });
+
+  chkBinAll.addEventListener("change", () => {
+    const chks = binModalList.querySelectorAll(".bin-item-chk");
+    chks.forEach((c) => {
+      c.checked = chkBinAll.checked;
+    });
+  });
+
+  btnBinCancel.addEventListener("click", closeBinModal);
+  btnBinCloseX.addEventListener("click", closeBinModal);
+
+  btnBinDelete.addEventListener("click", async () => {
+    const selectedIds = [...binModalList.querySelectorAll(".bin-item-chk:checked")].map((c) => c.value);
+    if (selectedIds.length === 0) {
+      setBanner("Chưa chọn buổi/bài nào để xóa.", "warn");
+      return;
+    }
+    btnBinDelete.disabled = true;
+    try {
+      const resp = await sendBg({ type: "LMS_BD_LOG_DELETE", lessonIds: selectedIds });
+      if (!resp?.ok) throw new Error(resp?.error || "Xóa Bin thất bại");
+      closeBinModal();
+      setBanner(`Đã xóa ${resp.deletedCount} bài khỏi Bin (còn ${resp.remainingCount} bài).`, "ok");
+      refreshBinStats();
+    } catch (e) {
+      setBanner(`Lỗi xóa Bin: ${e.message}`, "err");
+    } finally {
+      btnBinDelete.disabled = false;
+    }
+  });
+
+  btnExportAnswers.addEventListener("click", async () => {
+    btnExportAnswers.disabled = true;
+    try {
+      const resp = await sendBg({ type: "LMS_BD_ANSWERS_EXPORT" });
+      if (!resp?.ok) throw new Error(resp?.error || "Xuất answers thất bại");
+      setBanner(
+        `Đã tải ${resp.filename} (${resp.totalLessons} bài, ${resp.totalQuestions} câu) — chép vào src/data/answers.json để lưu vào dự án.`,
+        "ok",
+      );
+    } catch (e) {
+      setBanner(`Lỗi tải Answers: ${e.message}`, "err");
+    } finally {
+      btnExportAnswers.disabled = false;
+      refreshBinStats();
+    }
   });
 
   btnPinUi.addEventListener("click", () => {

@@ -14,26 +14,43 @@
     models: [],
     autoEnabled: true,
     autoCors: true,
+    unlockVideoSeek: true,
+    debugLogEnabled: true,
     pinnedUI: false,
     pinnedCollapsed: false,
     pinnedPos: null,
   };
 
+  function formatRuntimeError(rawMsg) {
+    const text = String(rawMsg || "");
+    if (/context invalidated/i.test(text)) {
+      return "Extension vừa Reload — hãy bấm F5 tải lại trang LMS rồi thử lại.";
+    }
+    return text || "Lỗi kết nối Extension";
+  }
+
   function sendBg(msg) {
     return new Promise((resolve, reject) => {
-      chrome.runtime.sendMessage(msg, (resp) => {
-        if (chrome.runtime.lastError) {
-          reject(new Error(chrome.runtime.lastError.message));
-          return;
-        }
-        resolve(resp);
-      });
+      try {
+        chrome.runtime.sendMessage(msg, (resp) => {
+          if (chrome.runtime.lastError) {
+            reject(new Error(formatRuntimeError(chrome.runtime.lastError.message)));
+            return;
+          }
+          resolve(resp);
+        });
+      } catch (e) {
+        reject(new Error(formatRuntimeError(e?.message || e)));
+      }
     });
   }
 
   function ensurePanelMounted() {
     if (hostEl && hostEl.isConnected) return;
     if (!document.body) return;
+
+    const stale = document.getElementById("lms-breakdown-pinned-host");
+    if (stale) stale.remove();
 
     hostEl = document.createElement("div");
     hostEl.id = "lms-breakdown-pinned-host";
@@ -143,7 +160,39 @@
       .btn:hover:not(:disabled) { background: #0369a1; }
       .btn.sec { background: #131c2e; color: #e2e8f0; border-color: #334155; }
       .btn.sec:hover:not(:disabled) { background: #1e293b; }
+      .btn.danger { background: #131c2e; color: #fca5a5; border-color: #7f1d1d; }
+      .btn.danger:hover:not(:disabled) { background: #3b1219; border-color: #ef4444; }
       .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+      .stats-line { font-size: 10.5px; color: #94a3b8; text-align: center; }
+      .modal-backdrop[hidden] { display: none; }
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+        display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 2147483647;
+      }
+      .modal-card {
+        width: 360px; max-width: 100%; max-height: 82vh; background: #0b1220;
+        border: 1px solid #25344f; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
+      }
+      .modal-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 9px 11px; background: #131c2e; border-bottom: 1px solid #25344f; font-weight: 700;
+      }
+      .modal-select-all {
+        display: flex; align-items: center; gap: 8px; padding: 8px 11px;
+        border-bottom: 1px solid #1e293b; font-size: 11.5px; font-weight: 600; color: #38bdf8; cursor: pointer;
+      }
+      .modal-list {
+        padding: 8px 11px; overflow-y: auto; max-height: 240px; display: flex; flex-direction: column; gap: 6px;
+      }
+      .bin-item {
+        display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px;
+        background: #131c2e; border: 1px solid #25344f; border-radius: 7px; cursor: pointer;
+      }
+      .bin-item-title { font-size: 11.5px; font-weight: 600; color: #f1f5f9; }
+      .bin-item-sub { font-size: 10px; color: #94a3b8; }
+      .modal-foot {
+        display: flex; gap: 8px; padding: 9px 11px; background: #131c2e; border-top: 1px solid #25344f;
+      }
       .status {
         background: #131c2e; border: 1px solid #25344f; border-radius: 7px;
         padding: 7px 9px; font-size: 11px; color: #cbd5e1; word-break: break-word;
@@ -183,12 +232,26 @@
             <span class="slider"></span>
           </label>
         </div>
+        <div class="row">
+          <span class="row-label">Mở khóa tua Video</span>
+          <label class="switch">
+            <input type="checkbox" id="chk-unlock-seek" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="row">
+          <span class="row-label">Ghi log vào Bin</span>
+          <label class="switch">
+            <input type="checkbox" id="chk-debug-log" />
+            <span class="slider"></span>
+          </label>
+        </div>
         <div class="field">
           <label class="field-lbl" for="inp-url">9Router Base URL</label>
           <input class="inp" id="inp-url" type="url" placeholder="http://localhost:20128/v1" spellcheck="false" />
         </div>
         <div class="field">
-          <label class="field-lbl" for="inp-key">API Key 9Router</label>
+          <label class="field-lbl" for="inp-key">API Key 9Router (tùy chọn)</label>
           <div class="flex-gap">
             <input class="inp" id="inp-key" type="password" placeholder="sk-..." spellcheck="false" />
             <button type="button" class="btn sec" id="btn-eye" style="padding:0 9px;">Hiện</button>
@@ -201,14 +264,46 @@
             <button type="button" class="btn" id="btn-sync">Sync</button>
           </div>
         </div>
+        <div class="stats-line" id="stats-line">Bin: 0 bài · Đáp án: 0 bài</div>
         <div class="flex-gap">
           <button type="button" class="btn sec" id="btn-run-now" style="flex:1;">Chạy lại ngay</button>
+          <button type="button" class="btn sec" id="btn-scan-answers" style="flex:1;">Quét đáp án</button>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn sec" id="btn-export-log" style="flex:1;">Tải Log Bin</button>
+          <button type="button" class="btn danger" id="btn-clear-bin" style="flex:1;">Xóa Bin</button>
+        </div>
+        <div class="flex-gap">
+          <button type="button" class="btn sec" id="btn-export-answers" style="flex:1;">Tải Answers</button>
+          <button type="button" class="btn sec" id="btn-open-docs" style="flex:1;">Xem Doc</button>
         </div>
         <div class="status" id="status-box">Sẵn sàng</div>
       </div>
     `;
 
-    shadow.append(style, card);
+    const binModal = document.createElement("div");
+    binModal.className = "modal-backdrop";
+    binModal.id = "bin-modal";
+    binModal.hidden = true;
+    binModal.innerHTML = `
+      <div class="modal-card">
+        <div class="modal-head">
+          <span>Chọn buổi / bài cần xóa khỏi Bin</span>
+          <button type="button" class="hdr-btn" id="btn-bin-close">x</button>
+        </div>
+        <label class="modal-select-all">
+          <input type="checkbox" id="chk-bin-all" />
+          <span>Chọn tất cả</span>
+        </label>
+        <div class="modal-list" id="bin-list"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn sec" id="btn-bin-cancel" style="flex:1;">Đóng</button>
+          <button type="button" class="btn danger" id="btn-bin-delete" style="flex:1;">Xóa mục đã chọn</button>
+        </div>
+      </div>
+    `;
+
+    shadow.append(style, card, binModal);
     document.body.appendChild(hostEl);
 
     els = {
@@ -218,12 +313,26 @@
       btnUnpin: shadow.getElementById("btn-unpin"),
       chkAuto: shadow.getElementById("chk-auto"),
       chkCors: shadow.getElementById("chk-cors"),
+      chkUnlockSeek: shadow.getElementById("chk-unlock-seek"),
+      chkDebugLog: shadow.getElementById("chk-debug-log"),
       inpUrl: shadow.getElementById("inp-url"),
       inpKey: shadow.getElementById("inp-key"),
       btnEye: shadow.getElementById("btn-eye"),
       selModel: shadow.getElementById("sel-model"),
       btnSync: shadow.getElementById("btn-sync"),
       btnRunNow: shadow.getElementById("btn-run-now"),
+      btnScanAnswers: shadow.getElementById("btn-scan-answers"),
+      btnExportLog: shadow.getElementById("btn-export-log"),
+      btnClearBin: shadow.getElementById("btn-clear-bin"),
+      btnExportAnswers: shadow.getElementById("btn-export-answers"),
+      btnOpenDocs: shadow.getElementById("btn-open-docs"),
+      statsLine: shadow.getElementById("stats-line"),
+      binModal: shadow.getElementById("bin-modal"),
+      binList: shadow.getElementById("bin-list"),
+      chkBinAll: shadow.getElementById("chk-bin-all"),
+      btnBinClose: shadow.getElementById("btn-bin-close"),
+      btnBinCancel: shadow.getElementById("btn-bin-cancel"),
+      btnBinDelete: shadow.getElementById("btn-bin-delete"),
       statusBox: shadow.getElementById("status-box"),
     };
 
@@ -251,6 +360,18 @@
     els.chkCors.addEventListener("change", () => {
       cfg.autoCors = els.chkCors.checked;
       sendBg({ type: "LMS_BD_SAVE_CONFIG", patch: { autoCors: cfg.autoCors } }).catch(() => {});
+    });
+
+    els.chkUnlockSeek.addEventListener("change", () => {
+      cfg.unlockVideoSeek = els.chkUnlockSeek.checked;
+      sendBg({ type: "LMS_BD_SAVE_CONFIG", patch: { unlockVideoSeek: cfg.unlockVideoSeek } }).catch(() => {});
+      setStatus(cfg.unlockVideoSeek ? "Đã bật mở khóa tua Video." : "Đã tắt mở khóa tua Video.", cfg.unlockVideoSeek ? "ok" : "");
+    });
+
+    els.chkDebugLog.addEventListener("change", () => {
+      cfg.debugLogEnabled = els.chkDebugLog.checked;
+      sendBg({ type: "LMS_BD_SAVE_CONFIG", patch: { debugLogEnabled: cfg.debugLogEnabled } }).catch(() => {});
+      setStatus(cfg.debugLogEnabled ? "Đã bật lưu log vào Bin." : "Đã tắt lưu log vào Bin.", cfg.debugLogEnabled ? "ok" : "");
     });
 
     els.inpUrl.addEventListener("input", () => {
@@ -309,6 +430,171 @@
       }
       window.postMessage({ source: "LMS_BD_FORCE_RUN" }, "*");
       setStatus("Đã gửi lệnh chạy lại trên tab hiện tại.", "ok");
+    });
+
+    const refreshStats = async () => {
+      const resp = await sendBg({ type: "LMS_BD_ANSWERS_STATS" }).catch(() => null);
+      if (resp?.ok && els?.statsLine) {
+        els.statsLine.textContent = `Bin: ${resp.binCount} bài · Đáp án: ${resp.answerLessons} bài (${resp.answerQuestions} câu)`;
+      }
+    };
+
+    els.btnExportLog.addEventListener("click", async () => {
+      els.btnExportLog.disabled = true;
+      setStatus("Đang tải hàng loạt log trong Bin...");
+      try {
+        const resp = await sendBg({ type: "LMS_BD_LOG_EXPORT_ALL" });
+        if (!resp?.ok) throw new Error(resp?.error || "Xuất Bin thất bại");
+        if (resp.total === 0) {
+          setStatus("Bin đang trống.", "err");
+        } else {
+          const okCount = resp.exported?.length || 0;
+          const failCount = resp.failed?.length || 0;
+          setStatus(
+            failCount > 0
+              ? `Đã tải ${okCount} file từ Bin, lỗi ${failCount}: ${resp.failed[0].error}`
+              : `Đã tải ${okCount} file log từ Bin vào Downloads/bin/.`,
+            failCount > 0 ? "err" : "ok",
+          );
+        }
+      } catch (e) {
+        setStatus(`Lỗi tải Bin: ${e.message}`, "err");
+      } finally {
+        els.btnExportLog.disabled = false;
+        refreshStats();
+      }
+    });
+
+    const closeModal = () => {
+      if (els?.binModal) els.binModal.hidden = true;
+    };
+
+    els.btnClearBin.addEventListener("click", async () => {
+      const resp = await sendBg({ type: "LMS_BD_LOG_LIST" }).catch((e) => ({ ok: false, error: e.message }));
+      if (!resp?.ok) {
+        setStatus(`Lỗi đọc Bin: ${resp?.error || "Không rõ"}`, "err");
+        return;
+      }
+      const items = resp.items || [];
+      while (els.binList.firstChild) els.binList.removeChild(els.binList.firstChild);
+      els.chkBinAll.checked = false;
+      if (items.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "text-align:center; padding:16px; color:#94a3b8;";
+        empty.textContent = "Bin đang trống.";
+        els.binList.appendChild(empty);
+        els.btnBinDelete.disabled = true;
+      } else {
+        els.btnBinDelete.disabled = false;
+        items.forEach((it) => {
+          const lbl = document.createElement("label");
+          lbl.className = "bin-item";
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.value = it.lessonId;
+          chk.className = "bin-item-chk";
+          const box = document.createElement("div");
+          const t = document.createElement("div");
+          t.className = "bin-item-title";
+          t.textContent = [it.sessionLabel, it.lessonName].filter(Boolean).join(" — ") || it.lessonId;
+          const s = document.createElement("div");
+          s.className = "bin-item-sub";
+          s.textContent = `${it.apiCallCount} API · ${it.eventCount} event`;
+          box.append(t, s);
+          lbl.append(chk, box);
+          els.binList.appendChild(lbl);
+        });
+      }
+      els.binModal.hidden = false;
+    });
+
+    els.chkBinAll.addEventListener("change", () => {
+      els.binList.querySelectorAll(".bin-item-chk").forEach((c) => {
+        c.checked = els.chkBinAll.checked;
+      });
+    });
+
+    els.btnBinClose.addEventListener("click", closeModal);
+    els.btnBinCancel.addEventListener("click", closeModal);
+
+    els.btnBinDelete.addEventListener("click", async () => {
+      const selectedIds = [...els.binList.querySelectorAll(".bin-item-chk:checked")].map((c) => c.value);
+      if (selectedIds.length === 0) {
+        setStatus("Chưa chọn buổi/bài nào để xóa.", "err");
+        return;
+      }
+      els.btnBinDelete.disabled = true;
+      try {
+        const resp = await sendBg({ type: "LMS_BD_LOG_DELETE", lessonIds: selectedIds });
+        if (!resp?.ok) throw new Error(resp?.error || "Xóa Bin thất bại");
+        closeModal();
+        setStatus(`Đã xóa ${resp.deletedCount} bài khỏi Bin (còn ${resp.remainingCount} bài).`, "ok");
+        refreshStats();
+      } catch (e) {
+        setStatus(`Lỗi xóa Bin: ${e.message}`, "err");
+      } finally {
+        els.btnBinDelete.disabled = false;
+      }
+    });
+
+    els.btnExportAnswers.addEventListener("click", async () => {
+      els.btnExportAnswers.disabled = true;
+      try {
+        const resp = await sendBg({ type: "LMS_BD_ANSWERS_EXPORT" });
+        if (!resp?.ok) throw new Error(resp?.error || "Xuất answers thất bại");
+        setStatus(`Đã tải ${resp.filename} (${resp.totalLessons} bài, ${resp.totalQuestions} câu).`, "ok");
+      } catch (e) {
+        setStatus(`Lỗi tải Answers: ${e.message}`, "err");
+      } finally {
+        els.btnExportAnswers.disabled = false;
+        refreshStats();
+      }
+    });
+
+    refreshStats();
+
+    let scanning = false;
+    els.btnScanAnswers.addEventListener("click", () => {
+      if (!/rikkei\.edu\.vn/i.test(location.hostname)) {
+        setStatus("Hãy mở trang rikkei.edu.vn để quét đáp án.", "err");
+        return;
+      }
+      if (scanning) {
+        window.postMessage({ source: "LMS_BD_STOP_SCAN" }, "*");
+        setStatus("Đang dừng quét đáp án...");
+        return;
+      }
+      scanning = true;
+      els.btnScanAnswers.textContent = "Dừng quét";
+      setStatus("Đang quét đáp án khóa học...");
+      window.postMessage({ source: "LMS_BD_START_SCAN", mode: "course" }, "*");
+    });
+
+    els.btnOpenDocs.addEventListener("click", () => {
+      sendBg({ type: "LMS_BD_OPEN_DOCS" }).catch(() => {});
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (ev.source !== window || ev.data?.source !== "LMS_BD_SCAN_PROGRESS") return;
+      const d = ev.data;
+      if (d.status) setStatus(d.status, d.error ? "err" : d.done ? "ok" : "");
+      if (d.done) {
+        scanning = false;
+        els.btnScanAnswers.textContent = "Quét đáp án";
+        refreshStats();
+      }
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (ev.source !== window || ev.data?.source !== "LMS_BD_EXPORT_LOG_RESULT") return;
+      const r = ev.data.result;
+      if (r?.ok) {
+        const okCount = r.exported?.length || 0;
+        setStatus(`Đã tải ${okCount} file từ Bin vào Downloads/bin/.`, "ok");
+      } else {
+        setStatus(`Lỗi tải Bin: ${r?.error || "Không rõ"}`, "err");
+      }
+      refreshStats();
     });
 
     // Drag to reposition
@@ -381,6 +667,8 @@
     if (!els) return;
     els.chkAuto.checked = cfg.autoEnabled !== false;
     els.chkCors.checked = cfg.autoCors !== false;
+    els.chkUnlockSeek.checked = cfg.unlockVideoSeek !== false;
+    els.chkDebugLog.checked = cfg.debugLogEnabled !== false;
     if (document.activeElement !== els.inpUrl && shadow.activeElement !== els.inpUrl) {
       els.inpUrl.value = cfg.baseUrl || "http://localhost:20128/v1";
     }

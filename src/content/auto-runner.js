@@ -22,6 +22,44 @@
       root.state.blockedStageKeys.clear();
       root.state.lastStageKey = "";
       root.tick();
+    } else if (ev.data?.source === "LMS_BD_API_LOG") {
+      const lessonId = root.getLessonId();
+      if (lessonId && ev.data.entry) {
+        root
+          .sendBg({
+            type: "LMS_BD_LOG_APPEND",
+            lessonId,
+            kind: "api",
+            entry: ev.data.entry,
+          })
+          .catch(() => {});
+      }
+    } else if (ev.data?.source === "LMS_BD_BRIDGE_EVENT") {
+      const lessonId = root.getLessonId();
+      if (lessonId && ev.data.entry) {
+        root
+          .sendBg({
+            type: "LMS_BD_LOG_APPEND",
+            lessonId,
+            kind: "event",
+            entry: ev.data.entry,
+          })
+          .catch(() => {});
+      }
+    } else if (ev.data?.source === "LMS_BD_EXPORT_LOG_NOW") {
+      (async () => {
+        await root.logInit?.();
+        await root.logFlush?.("before_batch_export");
+        const result = await root.sendBg({ type: "LMS_BD_LOG_EXPORT_ALL" }).catch((e) => ({
+          ok: false,
+          error: e.message,
+        }));
+        window.postMessage({ source: "LMS_BD_EXPORT_LOG_RESULT", result }, "*");
+      })();
+    } else if (ev.data?.source === "LMS_BD_START_SCAN") {
+      root.runAnswerScanner?.(ev.data.mode || "course");
+    } else if (ev.data?.source === "LMS_BD_STOP_SCAN") {
+      root.stopAnswerScanner?.();
     }
   });
 
@@ -59,6 +97,9 @@
       const lesson = json?.data?.lesson || {};
       const progress = json?.data?.progress || {};
 
+      await root.logInit?.(lesson, progress);
+      root.logEvent?.("stage_start", { stage });
+
       if (stage === "video" && typeof root.runVideoStage === "function") {
         await root.runVideoStage(lessonId, lesson, progress);
       } else if (stage === "read" && typeof root.runReadingStage === "function") {
@@ -66,8 +107,12 @@
       } else if (stage === "quiz" && typeof root.runQuizStage === "function") {
         await root.runQuizStage(lessonId, lesson, progress);
       }
+      root.logEvent?.("stage_end", { stage });
+      await root.logFlush?.(`stage_end_${stage}`);
     } catch (e) {
       st.pausedByError = true;
+      root.logError?.(stage, e);
+      await root.logFlush?.(`error_${stage}`);
       root.updatePill(`Lỗi: ${e.message}`, "#EF4444", stage);
     } finally {
       st.isRunning = false;
@@ -82,6 +127,7 @@
       root.state.config = { ...root.state.config, ...resp.config };
     }
     root.state.configLoaded = true;
+    root.syncUnlockSeekFlag?.(root.state.config.unlockVideoSeek !== false);
 
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "local") return;
@@ -90,6 +136,9 @@
       }
       if (changes.pinnedUI && root.pill) {
         root.pill.style.display = root.getLessonId() && !root.state.config.pinnedUI ? "flex" : "none";
+      }
+      if (changes.unlockVideoSeek) {
+        root.syncUnlockSeekFlag?.(changes.unlockVideoSeek.newValue !== false);
       }
       if (changes.autoEnabled?.newValue === true) {
         root.state.pausedByError = false;

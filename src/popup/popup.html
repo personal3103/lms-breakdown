@@ -18,6 +18,16 @@
         <div class="topbar-actions">
           <button
             type="button"
+            id="btn-open-docs"
+            class="btn-pin"
+            aria-label="Xem tài liệu logic và chức năng"
+            title="Xem tài liệu logic & chức năng từng nút (v4.0.0)"
+            style="font-size:11px;font-weight:700;padding:0 8px;width:auto;"
+          >
+            Doc
+          </button>
+          <button
+            type="button"
             id="btn-pin-ui"
             class="btn-pin"
             aria-label="Ghim bảng điều khiển trên mọi trang"
@@ -29,7 +39,7 @@
               <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V5h1a1 1 0 0 0 0-2H8a1 1 0 0 0 0 2h1v5.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17z"></path>
             </svg>
           </button>
-          <span class="version">v2.0.1</span>
+          <span class="version">v4.0.0</span>
         </div>
       </header>
 
@@ -71,6 +81,32 @@
               <span class="slider"></span>
             </label>
           </div>
+
+          <div class="divider"></div>
+
+          <div class="toggle-row">
+            <div class="toggle-meta">
+              <span class="toggle-title">Mở khóa tua Video</span>
+              <span class="toggle-desc">Chống web tự giật lùi video khi tua tới (HTML5 & YouTube)</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-unlock-seek" aria-label="Mở khóa tua Video" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="toggle-row">
+            <div class="toggle-meta">
+              <span class="toggle-title">Ghi log debug (Bin)</span>
+              <span class="toggle-desc">Lưu log vào Bin để tải hàng loạt khi bấm nút</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-debug-log" aria-label="Ghi log debug vào Bin" />
+              <span class="slider"></span>
+            </label>
+          </div>
         </section>
 
         <section class="card" aria-label="Cấu hình 9Router">
@@ -87,7 +123,7 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="input-api-key">API Key 9Router</label>
+            <label class="field-label" for="input-api-key">API Key 9Router (tùy chọn — có kho đáp án thì không cần)</label>
             <div class="input-group">
               <input
                 id="input-api-key"
@@ -130,10 +166,39 @@
           </div>
         </section>
 
+        <div id="bin-stats-line" class="stats-line">Bin: 0 bài · Kho đáp án: 0 bài</div>
+
+        <div class="action-row">
+          <button type="button" id="btn-scan-answers" class="btn-secondary">Quét đáp án</button>
+          <button type="button" id="btn-export-answers" class="btn-secondary">Tải Answers</button>
+        </div>
+        <div class="action-row">
+          <button type="button" id="btn-export-log" class="btn-secondary">Tải Log Bin</button>
+          <button type="button" id="btn-clear-bin" class="btn-secondary danger">Xóa Bin</button>
+        </div>
+
         <div id="status-banner" class="status-banner" role="status" aria-live="polite">
           Sẵn sàng hoạt động trên lms-student.rikkei.edu.vn
         </div>
       </main>
+    </div>
+
+    <div id="bin-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="bin-modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <span id="bin-modal-title" class="modal-title">Chọn buổi / bài cần xóa khỏi Bin</span>
+          <button type="button" id="btn-bin-close-x" class="modal-close" aria-label="Đóng">×</button>
+        </div>
+        <label class="modal-select-all">
+          <input type="checkbox" id="chk-bin-all" />
+          <span>Chọn tất cả</span>
+        </label>
+        <div id="bin-modal-list" class="modal-list"></div>
+        <div class="modal-foot">
+          <button type="button" id="btn-bin-cancel" class="btn-secondary">Đóng</button>
+          <button type="button" id="btn-bin-delete" class="btn-secondary danger">Xóa mục đã chọn</button>
+        </div>
+      </div>
     </div>
 
     <script src="popup.js"></script>

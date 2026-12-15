@@ -4,7 +4,7 @@ import zipfile
 
 def build_package():
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    output_zip = os.path.join(base_dir, "lms-breakdown-v2.0.1.zip")
+    output_zip = os.path.join(base_dir, "lms-breakdown-v4.0.0.zip")
 
     included_dirs = ["assets", "src"]
     included_files = ["manifest.json"]

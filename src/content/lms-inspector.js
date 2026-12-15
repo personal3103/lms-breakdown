@@ -10,6 +10,8 @@
   let els = null;
   let isOpen = true;
   let autoEnabled = false;
+  let unlockVideoSeek = true;
+  let currentSpeed = 1;
   let configReady = false;
   let pos = { left: 14, top: 76 };
   let currentData = {
@@ -22,6 +24,9 @@
   function ensureMounted() {
     if (hostEl && hostEl.isConnected) return;
     if (!document.body) return;
+
+    const stale = document.getElementById("lms-breakdown-inspector-host");
+    if (stale) stale.remove();
 
     hostEl = document.createElement("div");
     hostEl.id = "lms-breakdown-inspector-host";
@@ -196,6 +201,47 @@
         color: #94a3b8;
         font-size: 11.5px;
         padding: 16px 8px;
+      }
+      .video-tools {
+        background: #131c2e;
+        border: 1px solid #25344f;
+        border-radius: 8px;
+        padding: 7px 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px;
+      }
+      .video-tools-lbl {
+        width: 100%;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #38bdf8;
+      }
+      .vt-btn {
+        min-height: 28px;
+        padding: 0 8px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #0b1220;
+        color: #e2e8f0;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .vt-btn:hover {
+        background: #1e293b;
+        border-color: #38bdf8;
+        color: #f8fafc;
+      }
+      .vt-btn:focus-visible {
+        outline: 2px solid #38bdf8;
+        outline-offset: 1px;
+      }
+      .vt-btn.active {
+        background: #0c4a6e;
+        border-color: #38bdf8;
+        color: #f8fafc;
       }
       .modal-backdrop {
         position: fixed;
@@ -490,6 +536,45 @@
 
     while (els.body.firstChild) els.body.removeChild(els.body.firstChild);
 
+    if (currentData.stage === "video" && unlockVideoSeek) {
+      const vt = document.createElement("div");
+      vt.className = "video-tools";
+      const lbl = document.createElement("div");
+      lbl.className = "video-tools-lbl";
+      lbl.textContent = "Tua nhanh Video (Đã mở khóa tua)";
+      vt.appendChild(lbl);
+
+      const addVtBtn = (text, onClick, isActive = false) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `vt-btn${isActive ? " active" : ""}`;
+        b.textContent = text;
+        b.addEventListener("click", onClick);
+        vt.appendChild(b);
+        return b;
+      };
+
+      addVtBtn("-10s", () => root.sendVideoCmd?.("seekDelta", -10));
+      addVtBtn("+15s", () => root.sendVideoCmd?.("seekDelta", 15));
+      addVtBtn("+60s", () => root.sendVideoCmd?.("seekDelta", 60));
+      addVtBtn("Cuối 98%", () => root.sendVideoCmd?.("seekPercent", 0.98));
+
+      const speeds = [1, 1.5, 2, 2.5];
+      const speedBtn = addVtBtn(
+        `${currentSpeed}x`,
+        () => {
+          const idx = speeds.indexOf(currentSpeed);
+          currentSpeed = speeds[(idx + 1) % speeds.length];
+          speedBtn.textContent = `${currentSpeed}x`;
+          speedBtn.classList.toggle("active", currentSpeed !== 1);
+          root.sendVideoCmd?.("setRate", currentSpeed);
+        },
+        currentSpeed !== 1,
+      );
+
+      els.body.appendChild(vt);
+    }
+
     if (currentData.readingText) {
       const det = document.createElement("details");
       det.className = "reading-box";
@@ -651,6 +736,7 @@
     .then((resp) => {
       if (resp?.ok && resp.config) {
         autoEnabled = resp.config.autoEnabled !== false;
+        unlockVideoSeek = resp.config.unlockVideoSeek !== false;
         if (typeof resp.config.inspectorOpen === "boolean") isOpen = resp.config.inspectorOpen;
         if (resp.config.inspectorPos?.left !== undefined) pos = resp.config.inspectorPos;
       }
@@ -665,6 +751,10 @@
       if (changes.autoEnabled) {
         autoEnabled = changes.autoEnabled.newValue !== false;
         root.syncInspectorVisibility();
+      }
+      if (changes.unlockVideoSeek) {
+        unlockVideoSeek = changes.unlockVideoSeek.newValue !== false;
+        renderBody();
       }
     });
   }

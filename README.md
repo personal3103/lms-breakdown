@@ -1,4 +1,4 @@
-# LMS Breakdown (v2.0.1)
+# LMS Breakdown (v4.0.0)
 
 ![LMS Breakdown Banner](assets/banner.jpg)
 
@@ -14,7 +14,7 @@ Extension Manifest V3 cho Microsoft Edge / Google Chrome hỗ trợ tự động
 
 ---
 
-## Tính năng chính (v2.0.1)
+## Tính năng chính (v4.0.0)
 
 ### 1. Chặng Video (Không tốn token AI)
 - Tự gọi `POST /open` khi bài chưa có progress.
@@ -48,7 +48,7 @@ lms-breakdown/
 ├── README.md                     # Tài liệu hướng dẫn sử dụng
 ├── assets/icons/                 # Bộ icon 16, 32, 48, 128px
 ├── scripts/
-│   ├── package_extension.py      # Đóng gói release zip (lms-breakdown-v2.0.1.zip)
+│   ├── package_extension.py      # Đóng gói release zip (lms-breakdown-v4.0.0.zip)
 │   └── console/                  # Bản script chạy lẻ qua DevTools Console (tham khảo)
 └── src/
     ├── background/
@@ -99,4 +99,4 @@ lms-breakdown/
 python scripts/package_extension.py
 ```
 
-Lệnh trên sẽ tạo tệp `lms-breakdown-v2.0.1.zip` tại thư mục gốc dự án.
+Lệnh trên sẽ tạo tệp `lms-breakdown-v4.0.0.zip` tại thư mục gốc dự án.

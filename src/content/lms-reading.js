@@ -101,6 +101,28 @@ Rules:
     return filled;
   }
 
+  async function savePassedReadingAnswers(lessonId, lesson, questions, answersMap, aiResultsMap, stageDone = false) {
+    const items = [];
+    for (const q of questions) {
+      const ans = String(answersMap[q.id] || "").trim();
+      if (!ans) continue;
+      const res = aiResultsMap[q.id];
+      const passed = stageDone || (res && Number(res.score) >= 70);
+      if (!passed) continue;
+      items.push({
+        questionId: q.id,
+        questionText: q.content,
+        type: "TEXT",
+        answer: ans,
+        score: res?.score ?? 100,
+        passed: true,
+      });
+    }
+    if (items.length > 0) {
+      await root.saveAnswersToBank?.("read", lessonId, lesson, items);
+    }
+  }
+
   function renderReadingInspector(readingText, questions, answersMap, aiResultsMap) {
     if (typeof root.updateInspector !== "function") return;
     const items = questions.map((q) => {
@@ -138,6 +160,7 @@ Rules:
     renderReadingInspector(readingTextPreview, questions, answersMap, aiResultsMap);
 
     if (rdProg.done) {
+      await savePassedReadingAnswers(lessonId, lesson, questions, answersMap, aiResultsMap, true);
       root.updatePill("Reading passed, advancing...", "#22C55E", "read");
       const moved = await root.moveToNextStageOrLesson("read");
       if (!moved) root.state.blockedStageKeys.add(`${lessonId}:read`);
@@ -177,35 +200,50 @@ Rules:
       const pending = questions.filter((q) => !(aiResultsMap[q.id]?.score >= 70));
       if (pending.length === 0) break;
 
-      root.updatePill(`Reading: Calling AI (${pending.length} Qs, try ${attempt + 1})...`, "#38BDF8", "read");
-      const qBlock = pending
-        .map((q) => {
-          const prev = aiResultsMap[q.id];
-          const prevHint = prev?.comment
-            ? `\nPrevious grader feedback (${prev.score}/100): ${prev.comment}`
-            : "";
-          return `Q${q.index + 1} (id:"${q.id}"): ${q.content}${prevHint}`;
-        })
-        .join("\n\n");
-
-      const userPrompt =
-        `READING:\n"""\n${readingText.slice(0, 120000)}\n"""\n\n` +
-        `QUESTIONS:\n${qBlock}\n\n` +
-        `Output ONLY valid JSON: {"answers":[{"index":1,"questionId":"<id>","answer":"<English answer>"}]}`;
-
-      const rawAi = await root.callAi(
-        [
-          { role: "system", content: READING_SYSTEM_PROMPT },
-          { role: "user", content: userPrompt },
-        ],
-        0.2,
-      );
-      const parsed = root.parseJsonFromAi(rawAi);
-      const arr = Array.isArray(parsed) ? parsed : parsed?.answers || [];
-      pending.forEach((q, idx) => {
-        const item = arr.find((x) => x?.questionId === q.id) || arr.find((x) => Number(x?.index) === q.index + 1) || arr[idx];
-        if (item?.answer?.trim()) answersMap[q.id] = item.answer.trim();
+      const bankMatches =
+        attempt === 0
+          ? (await root.lookupAnswersFromBank?.("read", lessonId, lesson, pending)) || {}
+          : {};
+      pending.forEach((q) => {
+        if (bankMatches[q.id]?.answer && !answersMap[q.id]) {
+          answersMap[q.id] = bankMatches[q.id].answer;
+        }
       });
+      const aiPending = pending.filter((q) => !bankMatches[q.id]?.answer);
+
+      if (aiPending.length > 0) {
+        root.updatePill(`Reading: Calling AI (${aiPending.length} Qs, try ${attempt + 1})...`, "#38BDF8", "read");
+        const qBlock = aiPending
+          .map((q) => {
+            const prev = aiResultsMap[q.id];
+            const prevHint = prev?.comment
+              ? `\nPrevious grader feedback (${prev.score}/100): ${prev.comment}`
+              : "";
+            return `Q${q.index + 1} (id:"${q.id}"): ${q.content}${prevHint}`;
+          })
+          .join("\n\n");
+
+        const userPrompt =
+          `READING:\n"""\n${readingText.slice(0, 120000)}\n"""\n\n` +
+          `QUESTIONS:\n${qBlock}\n\n` +
+          `Output ONLY valid JSON: {"answers":[{"index":1,"questionId":"<id>","answer":"<English answer>"}]}`;
+
+        const rawAi = await root.callAi(
+          [
+            { role: "system", content: READING_SYSTEM_PROMPT },
+            { role: "user", content: userPrompt },
+          ],
+          0.2,
+        );
+        const parsed = root.parseJsonFromAi(rawAi);
+        const arr = Array.isArray(parsed) ? parsed : parsed?.answers || [];
+        aiPending.forEach((q, idx) => {
+          const item = arr.find((x) => x?.questionId === q.id) || arr.find((x) => Number(x?.index) === q.index + 1) || arr[idx];
+          if (item?.answer?.trim()) answersMap[q.id] = item.answer.trim();
+        });
+      } else {
+        root.updatePill(`Reading: Dùng đáp án đã lưu (0 AI), đang điền ${pending.length} câu...`, "#22C55E", "read");
+      }
 
       await fillReadingEditors(questions, answersMap, aiResultsMap);
       renderReadingInspector(readingText, questions, answersMap, aiResultsMap);
@@ -267,6 +305,7 @@ Rules:
         (rd.aiResults || []).forEach((r) => {
           if (r?.questionId) aiResultsMap[r.questionId] = r;
         });
+        await savePassedReadingAnswers(lessonId, lesson, questions, answersMap, aiResultsMap, Boolean(rd.done));
         renderReadingInspector(readingText, questions, answersMap, aiResultsMap);
         submitted = true;
 

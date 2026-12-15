@@ -6,7 +6,7 @@
   root.__sharedLoaded = true;
 
   root.state = {
-    config: { autoEnabled: false, autoCors: true, pinnedUI: false, apiKey: "", model: "" },
+    config: { autoEnabled: false, autoCors: true, unlockVideoSeek: true, debugLogEnabled: true, pinnedUI: false, apiKey: "", model: "" },
     configLoaded: false,
     isRunning: false,
     pausedByError: false,
@@ -55,14 +55,224 @@
     if (!root.state.config.autoCors) {
       throw new Error("Auto CORS bridge is disabled.");
     }
-    const resp = await root.sendBg({ type: "LMS_BD_CHAT", messages, temperature });
-    if (!resp?.ok) throw new Error(resp?.error || "9Router request failed.");
-    return resp.text;
+    const startedAt = Date.now();
+    const promptChars = (messages || []).reduce((sum, m) => sum + String(m?.content || "").length, 0);
+    try {
+      const resp = await root.sendBg({ type: "LMS_BD_CHAT", messages, temperature });
+      if (!resp?.ok) throw new Error(resp?.error || "9Router request failed.");
+      root.logEvent("ai_call", {
+        durationMs: Date.now() - startedAt,
+        msgCount: (messages || []).length,
+        promptChars,
+        ok: true,
+        responseChars: String(resp.text || "").length,
+      });
+      return resp.text;
+    } catch (err) {
+      root.logEvent("ai_call", {
+        durationMs: Date.now() - startedAt,
+        msgCount: (messages || []).length,
+        promptChars,
+        ok: false,
+        error: String(err?.message || err),
+      });
+      throw err;
+    }
+  };
+
+  root.syncUnlockSeekFlag = function (enabled) {
+    const on = enabled !== false;
+    try {
+      localStorage.setItem("lms_bd_unlock_seek", on ? "1" : "0");
+    } catch {}
+    window.postMessage({ source: "LMS_BD_SET_UNLOCK_SEEK", enabled: on }, "*");
+  };
+
+  root.sendVideoCmd = function (action, value) {
+    window.postMessage({ source: "LMS_BD_VIDEO_CMD", action, value }, "*");
+  };
+
+  root.getVideoState = function (timeoutMs = 800) {
+    return new Promise((resolve) => {
+      const reqId = `vs_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      let settled = false;
+      const fallback = { found: false, duration: 0, currentTime: 0, virtualTime: 0, isPlaying: false };
+      const timer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        window.removeEventListener("message", onMsg);
+        resolve(fallback);
+      }, timeoutMs);
+      const onMsg = (ev) => {
+        if (ev.source !== window || !ev.data) return;
+        if (ev.data.source === "LMS_BD_VIDEO_STATE" && ev.data.reqId === reqId) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          window.removeEventListener("message", onMsg);
+          resolve(ev.data.state || fallback);
+        }
+      };
+      window.addEventListener("message", onMsg);
+      window.postMessage({ source: "LMS_BD_VIDEO_CMD", action: "getState", reqId }, "*");
+    });
   };
 
   root.getLessonId = function () {
     const m = location.pathname.match(/\/lessons\/([^/]+)/);
     return m ? m[1] : "";
+  };
+
+  root.getCourseId = function () {
+    const m = location.pathname.match(/\/courses\/([^/]+)/);
+    return m ? m[1] : "";
+  };
+
+  root.extractLessonMetaFromDom = function (lesson = null) {
+    const lessonId = root.getLessonId();
+    const courseId = root.getCourseId();
+
+    let sessionLabel =
+      lesson?.sessionName ||
+      lesson?.session?.name ||
+      (lesson?.sessionNumber ? `Buổi ${lesson.sessionNumber}` : "");
+
+    if (!sessionLabel) {
+      const nodes = document.querySelectorAll("header span, header a, nav span, nav a, main span, main p");
+      for (let i = 0; i < nodes.length && i < 120; i++) {
+        const el = nodes[i];
+        if (!el || el.closest("#lms-breakdown-inspector-host, #lms-breakdown-pinned-host")) continue;
+        const txt = root.norm(el.textContent);
+        if (!txt || txt.length > 80) continue;
+        const m = txt.match(/(Buổi\s*\d+|Session\s*\d+)/i);
+        if (m) {
+          sessionLabel = m[1];
+          break;
+        }
+      }
+    }
+
+    let lessonName = lesson?.name || lesson?.title || "";
+    if (!lessonName) {
+      const headings = document.querySelectorAll("main h1, main h2, h1, h2");
+      for (const h of headings) {
+        if (h.closest("#lms-breakdown-inspector-host, #lms-breakdown-pinned-host")) continue;
+        const t = root.norm(h.textContent);
+        if (t && t.length > 2 && root.isVisible(h)) {
+          lessonName = t;
+          break;
+        }
+      }
+    }
+    if (!lessonName) {
+      lessonName = root.norm(document.title || "") || lessonId;
+    }
+
+    return {
+      lessonId,
+      courseId,
+      url: location.href,
+      sessionLabel: root.norm(sessionLabel),
+      lessonName: root.norm(lessonName),
+    };
+  };
+
+  root.logInit = function (lesson = null, progress = null) {
+    const lessonId = root.getLessonId();
+    if (!lessonId) return Promise.resolve({ ok: false });
+    const meta = root.extractLessonMetaFromDom(lesson);
+    const lessonSnapshot =
+      lesson || progress
+        ? {
+            expectedVideoWatchTime: lesson?.expectedVideoWatchTime ?? null,
+            videoDuration: lesson?.video?.duration ?? lesson?.duration ?? null,
+            videoQuestionCount: Array.isArray(lesson?.video?.questions) ? lesson.video.questions.length : null,
+            completionSettings: lesson?.completionSettings ?? null,
+            initialProgress: progress
+              ? {
+                  _id: progress._id ?? null,
+                  status: progress.status ?? null,
+                  createdAt: progress.createdAt ?? null,
+                  updatedAt: progress.updatedAt ?? null,
+                  openedAt: progress.openedAt ?? null,
+                  video: progress.components?.video ?? null,
+                }
+              : null,
+          }
+        : undefined;
+    return root.sendBg({ type: "LMS_BD_LOG_INIT", meta, lessonSnapshot }).catch(() => ({ ok: false }));
+  };
+
+  root.logEvent = function (type, detail = {}) {
+    const lessonId = root.getLessonId();
+    if (!lessonId) return;
+    root
+      .sendBg({
+        type: "LMS_BD_LOG_APPEND",
+        lessonId,
+        kind: "event",
+        entry: { ts: Date.now(), type, ...detail },
+      })
+      .catch(() => {});
+  };
+
+  root.logError = function (stage, err) {
+    const lessonId = root.getLessonId();
+    if (!lessonId) return;
+    root
+      .sendBg({
+        type: "LMS_BD_LOG_APPEND",
+        lessonId,
+        kind: "error",
+        entry: {
+          ts: Date.now(),
+          stage: stage || "",
+          message: String(err?.message || err || "Unknown error"),
+          stack: String(err?.stack || "").slice(0, 1200),
+        },
+      })
+      .catch(() => {});
+  };
+
+  root.logFlush = function (reason = "", force = false) {
+    const lessonId = root.getLessonId();
+    if (!lessonId) return Promise.resolve({ ok: false });
+    return root.sendBg({ type: "LMS_BD_LOG_FLUSH", lessonId, reason, force }).catch(() => ({ ok: false }));
+  };
+
+  root.lookupAnswersFromBank = async function (stage, lessonId, lesson, questions) {
+    if (!lessonId || !stage || !Array.isArray(questions) || questions.length === 0) return {};
+    try {
+      const meta = root.extractLessonMetaFromDom(lesson);
+      const resp = await root.sendBg({
+        type: "LMS_BD_ANSWERS_LOOKUP",
+        lessonId,
+        lessonName: meta.lessonName || "",
+        stage,
+        questions,
+      });
+      return resp?.ok && resp.matches ? resp.matches : {};
+    } catch {
+      return {};
+    }
+  };
+
+  root.saveAnswersToBank = async function (stage, lessonId, lesson, items, quizId = "") {
+    if (!lessonId || !stage || !Array.isArray(items) || items.length === 0) return;
+    try {
+      const meta = root.extractLessonMetaFromDom(lesson);
+      const resp = await root.sendBg({
+        type: "LMS_BD_ANSWERS_SAVE",
+        lessonId,
+        meta,
+        stage,
+        quizId,
+        items,
+      });
+      if (resp?.ok && resp.savedCount > 0) {
+        root.logEvent("answers_saved", { stage, savedCount: resp.savedCount, totalLessons: resp.totalLessons });
+      }
+    } catch {}
   };
 
   root.findBearerToken = function () {
@@ -85,7 +295,59 @@
       ...(options.headers || {}),
       ...(tk ? { Authorization: `Bearer ${tk}` } : {}),
     };
-    return fetch(url, { credentials: "include", ...options, headers });
+    const startedAt = Date.now();
+    const res = await fetch(url, { credentials: "include", ...options, headers });
+    try {
+      const urlStr = String(url || "");
+      const lessonId = root.getLessonId();
+      if (lessonId && /\/v1\/student\/|\/api\/reading-html/.test(urlStr)) {
+        const method = String(options.method || "GET").toUpperCase();
+        let path = urlStr;
+        try {
+          const parsedUrl = new URL(urlStr, location.origin);
+          path = parsedUrl.pathname + parsedUrl.search;
+        } catch {}
+        let reqBody = null;
+        if (typeof options.body === "string") {
+          try {
+            reqBody = JSON.parse(options.body);
+          } catch {
+            reqBody = options.body.slice(0, 500);
+          }
+        }
+        const clone = res.clone();
+        clone
+          .text()
+          .then((txt) => {
+            let respJson = null;
+            try {
+              respJson = JSON.parse(txt);
+            } catch {
+              respJson = { text: String(txt || "").slice(0, 500) };
+            }
+            root
+              .sendBg({
+                type: "LMS_BD_LOG_APPEND",
+                lessonId,
+                kind: "api",
+                entry: {
+                  source: "ext",
+                  ts: startedAt,
+                  durationMs: Date.now() - startedAt,
+                  method,
+                  path,
+                  reqBody,
+                  status: res.status,
+                  ok: Boolean(res.ok),
+                  respJson,
+                },
+              })
+              .catch(() => {});
+          })
+          .catch(() => {});
+      }
+    } catch {}
+    return res;
   };
 
   // Minimal floating status pill (auto-hidden when pinnedUI is active)
@@ -186,6 +448,9 @@
       type: "LMS_BD_SET_STATUS",
       status: { text, stage, lessonId: root.getLessonId(), updatedAt: Date.now() },
     }).catch(() => {});
+    if (root.getLessonId()) {
+      root.logEvent("status", { stage, text });
+    }
   };
 
   root.isVisible = function (el) {

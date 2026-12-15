@@ -1,0 +1,2806 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-14T13:32:03.292Z",
+  "lessons": {
+    "6b10d52fc2d761576a1b5a24": {
+      "lessonId": "6b10d52fc2d761576a1b5a24",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 01: Nhập môn AI-Driven",
+      "lessonName": "Lesson 01 - Vai trò mới của lập trình viên",
+      "updatedAt": "2026-12-14T13:31:40.782Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1ecbdfff4a82bd3d01b2b3": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbdfff4a82bd3d01b2b6"
+              ],
+              "correctOptionTexts": [
+                "tasks.filter(t => !t.done && t.due < today)"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbdfff4a82bd3d01b2b3",
+              "questionText": "Chị Linh chốt định nghĩa: việc quá hạn là việc chưa xong và có hạn trước hôm nay. Biến today là chuỗi dạng \"2026-12-07\" , mỗi việc có due cùng dạng và done là true hoặc false . Dòng nào viết đúng định nghĩa này?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:24:44.540Z"
+            },
+            "6b1ecbdfff4a82bd3d01b2b8": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbdfff4a82bd3d01b2b9"
+              ],
+              "correctOptionTexts": [
+                "Đọc diff tới mức giải thích được từng dòng, chạy các trường hợp định trước, rồi mới cho agent làm tiếp"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbdfff4a82bd3d01b2b8",
+              "questionText": "Nam làm tính năng sắp xếp việc theo hạn ở mức làm có cấu trúc, đã dặn agent làm từng thay đổi nhỏ rồi dừng. Agent vừa đưa ra thay đổi đầu tiên. Nam làm theo thứ tự nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:24:44.540Z"
+            },
+            "6b1ecbdfff4a82bd3d01b2bd": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbdfff4a82bd3d01b2c1"
+              ],
+              "correctOptionTexts": [
+                "T1, T2 và T4"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbdfff4a82bd3d01b2bd",
+              "questionText": "Bộ lọc đúng của nhóm chị Linh: function overdue(tasks, now) { const today = todayLocal(now); return tasks.filter(t =&gt; !t.done &amp;&amp; t.due &lt; today); } Danh sách có T1 (hạn '2026-12-06' , chưa xong), T2 (hạn '2026-12-07' , chưa xong), T3 (hạn '2026-12-06' , đã xong) và thêm T4 \"Nộp hồ sơ\" (hạn '2026-12-07' , chưa xong). Gọi overdue(tasks, new Date(2026, 11, 8, 6, 30)) trên máy đặt giờ Việt Nam. Kết quả gồm những việc nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:24:44.540Z"
+            },
+            "6b1ecbdfff4a82bd3d01b2c2": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbdfff4a82bd3d01b2c4"
+              ],
+              "correctOptionTexts": [
+                "Người dựng harness (file quy ước, skill, hook) để agent tự kiểm một phần, người vẫn duyệt cuối"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbdfff4a82bd3d01b2c2",
+              "questionText": "Ứng dụng Todo của nhóm chị Linh đã có hàng chục tính năng, nhắc lại từng điều cho agent mỗi lần không còn đủ. So với làm có cấu trúc, kỹ nghệ agent (agentic engineering) khác ở điểm chính nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:24:44.540Z"
+            },
+            "6b1ecbdfff4a82bd3d01b2c7": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbdfff4a82bd3d01b2ca"
+              ],
+              "correctOptionTexts": [
+                "T1 và T2, vì lúc đó ngày theo UTC đã là 08/12"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbdfff4a82bd3d01b2c7",
+              "questionText": "Bản bộ lọc lấy ngày hôm nay bằng toISOString : function overdue(tasks, now) { const today = now.toISOString().slice(0, 10); return tasks.filter(t =&gt; !t.done &amp;&amp; t.due &lt; today); } Danh sách có T1 (hạn '2026-12-06' , chưa xong), T2 (hạn '2026-12-07' , chưa xong), T3 (hạn '2026-12-06' , đã xong). Chạy lúc 07:30 sáng ngày 08/12 trên máy đặt giờ Việt Nam (UTC+7). Bộ lọc trả về những việc nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:24:44.540Z"
+            }
+          },
+          "quizId": "6b1ecbdfff4a82bd3d01b2cc"
+        },
+        "read": {
+          "questions": {
+            "6b1ecbcbff4a82bd3d01af56": {
+              "answer": "getMonth() đếm tháng từ 0 nên tháng 12 trả về 11; cộng 1 mới ra 12. padStart(2, '0') thêm số 0 cho đủ hai chữ số (ngày 8 thành \"08\"), nên today là \"2026-12-08\" (chạy thật bằng Node 22.17.0). due của T1, T2, T3 viết dạng \"2026-12-06\", \"2026-12-07\": hai chuỗi cùng dạng năm-tháng-ngày, đủ hai chữ số, thì so chuỗi bằng < mới đúng thứ tự ngày.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbcbff4a82bd3d01af56",
+              "questionText": "Trong hàm todayLocal(now) của bản bộ lọc đúng có dòng const m = String(now.getMonth() + 1).padStart(2, '0');. Với now là 06:30 ngày 08/12/2026, vì sao phải có + 1 và .padStart(2, '0') thì today mới so được với due của các việc T1, T2, T3?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:40.782Z"
+            },
+            "6b1ecbcbff4a82bd3d01af58": {
+              "answer": "today là \"2026-12-07\" vì vẫn là ngày 07/12 theo giờ của máy; bộ lọc trả về chỉ T1 (chạy thật, máy đặt giờ Việt Nam). T2 có hạn \"2026-12-07\", không nhỏ hơn \"2026-12-07\", nên chưa quá hạn dù chỉ còn 30 phút; T3 đã xong nên bị loại.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbcbff4a82bd3d01af58",
+              "questionText": "Vẫn với bản bộ lọc đúng (todayLocal và !t.done && t.due < today), nếu đổi thời điểm thử thành new Date(2026, 11, 7, 23, 30), tức 23:30 ngày 07/12 giờ Việt Nam, thì today nhận giá trị nào và bộ lọc trả về những việc nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:40.782Z"
+            },
+            "6b1ecbcbff4a82bd3d01af5a": {
+              "answer": "today thành \"2026-11-07\" ở A và \"2026-11-08\" ở B; mọi hạn tháng 12 đều lớn hơn nên cả hai thời điểm trả về rỗng, trong khi mong đợi là T1 và T1, T2 (chạy thật). Lỗi ở dòng tháng: getMonth() đếm từ 0 nên thiếu + 1 thì lùi một tháng. Sửa: trả lại + 1, rồi chạy lại cả bảng A và B.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbcbff4a82bd3d01af5a",
+              "questionText": "Một bản sửa của agent lỡ bỏ + 1 ở dòng lấy tháng, thành String(now.getMonth()).padStart(2, '0'). Chạy bảng trường hợp A (09:00 ngày 07/12) và B (06:30 ngày 08/12) sẽ thấy gì, lỗi nằm ở đâu và sửa thế nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:40.782Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e214c2d761576a348d2c": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e214c2d761576a348d2f"
+              ],
+              "correctOptionTexts": [
+                "Một việc"
+              ],
+              "passed": true,
+              "questionId": "6b10e214c2d761576a348d2c",
+              "questionText": "Lúc 09:00 ngày 07/12 (giờ Việt Nam), bộ lọc đầu tiên của Nam là tasks.filter(t =&gt; new Date(t.due) &lt; now) . Danh sách có T1 (hạn 06/12, chưa xong), T2 (hạn 07/12, chưa xong), T3 (hạn 06/12, đã xong). Chỉ T1 thật sự quá hạn. Bộ lọc này cho kết quả đúng ở mấy việc trong ba?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:40.677Z"
+            },
+            "6b10e214c2d761576a348d31": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e214c2d761576a348d33"
+              ],
+              "correctOptionTexts": [
+                "\"2026-12-07\""
+              ],
+              "passed": true,
+              "questionId": "6b10e214c2d761576a348d31",
+              "questionText": "Bản mới lấy ngày hôm nay bằng now.toISOString().slice(0, 10) . Lúc 06:30 sáng ngày 08/12/2026 theo giờ Việt Nam (UTC+7), biến today nhận giá trị nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:40.677Z"
+            },
+            "6b10e214c2d761576a348d36": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e214c2d761576a348d38"
+              ],
+              "correctOptionTexts": [
+                "T1 và T2"
+              ],
+              "passed": true,
+              "questionId": "6b10e214c2d761576a348d36",
+              "questionText": "Agent sửa lỗi sáng sớm và đổi luôn điều kiện thành !t.done &amp;&amp; t.due &lt;= today (ngày theo giờ địa phương). Chạy lại lúc 09:00 ngày 07/12 với T1 (hạn 06/12, chưa xong), T2 (hạn 07/12, chưa xong), T3 (hạn 06/12, đã xong). Bộ lọc trả về những việc nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:40.677Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d52fc2d761576a1b5b93": {
+      "lessonId": "6b10d52fc2d761576a1b5b93",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 01: Nhập môn AI-Driven",
+      "lessonName": "Lesson 02 - Agent là gì",
+      "updatedAt": "2026-12-14T13:31:41.572Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1ecbe0ff4a82bd3d01b317": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b319"
+              ],
+              "correctOptionTexts": [
+                "const n = overdue(tasks, now).length;"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b317",
+              "questionText": "Hàm lọc trong src/filters.js có chữ ký overdue(tasks, now) và trả về mảng các việc quá hạn. Trong renderTitle(tasks, now) của src/render.js , dòng nào làm tiêu đề lúc 09:00 ngày 07/12 ra đúng 'Việc của nhóm · 1 quá hạn' ?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:28:44.212Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b31c": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b320"
+              ],
+              "correctOptionTexts": [
+                "Phần chương trình bao quanh đọc file rồi đưa nội dung trở lại làm đầu vào cho model"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b31c",
+              "questionText": "Agent đang sửa tiêu đề của ứng dụng Todo. Ở một vòng, model viết ra yêu cầu gọi công cụ \"đọc src/filters.js \". Ngay sau đó điều gì xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:28:44.212Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b321": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b322"
+              ],
+              "correctOptionTexts": [
+                "'Việc của nhóm · 1 quá hạn'"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b321",
+              "questionText": "Bản src/render.js dùng const n = overdue(tasks, now).length; với bộ lọc !t.done &amp;&amp; t.due &lt; today . Danh sách có T1 (hạn '2026-12-06' , chưa xong), T2 (hạn '2026-12-07' , chưa xong), T3 (hạn '2026-12-06' , đã xong) và thêm T4 \"Nộp hồ sơ\" (hạn '2026-12-07' , chưa xong). Gọi renderTitle(tasks, new Date(2026, 11, 7, 9, 0)) trên máy đặt giờ Việt Nam. Kết quả là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:28:44.212Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b326": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b329"
+              ],
+              "correctOptionTexts": [
+                "Gợi ý code chỉ đề xuất vài dòng; Nam tự chạy npm test, còn agent tự chạy rồi Nam duyệt"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b326",
+              "questionText": "Nam gõ const late = trong src/render.js , trình soạn thảo hiện phần gợi ý mờ overdue(tasks, now).length; . So với giao cùng việc cho agent, điểm khác chính là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:28:44.212Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b32b": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b32f"
+              ],
+              "correctOptionTexts": [
+                "Chưa biết: test tiêu đề không được chạy; chạy đủ thì 1 test sẽ lỗi"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b32b",
+              "questionText": "Lệnh test của dự án là \"test\": \"node --test test/filters.test.js\" , còn src/render.js đang là bản const n = overdue(tasks).length; . Agent chạy npm test , nhận # tests 2 , # pass 2 , # fail 0 , rồi báo xong. Kết luận nào đúng?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T11:28:44.212Z"
+            }
+          },
+          "quizId": "6b1ecbe0ff4a82bd3d01b330"
+        },
+        "read": {
+          "questions": {
+            "6b1ecbd4ff4a82bd3d01b0a7": {
+              "answer": "Lời gọi chỉ truyền tasks, nên tham số now trong overdue là undefined; overdue gọi todayLocal(now), và dòng 2 của filters.js là now.getFullYear(), không lấy được năm từ undefined (chạy thật: tests 3, pass 2, fail 1, Node 22.17.0). Hai test cũ vẫn qua vì chúng gọi thẳng overdue(tasks, ...) có đủ thời điểm.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd4ff4a82bd3d01b0a7",
+              "questionText": "Bản agent sửa lần một trong src/render.js có dòng const n = overdue(tasks).length;, còn hàm trong src/filters.js là overdue(tasks, now). Vì sao npm test báo test tiêu đề lỗi TypeError: Cannot read properties of undefined (reading 'getFullYear') tại todayLocal (src/filters.js:2:17)?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:41.572Z"
+            },
+            "6b1ecbd4ff4a82bd3d01b0a9": {
+              "answer": "Lúc 06:30 ngày 08/12, T1 và T2 chưa xong và có hạn trước \"2026-12-08\", nên renderTitle trả về 'Việc của nhóm · 2 quá hạn'; test tiêu đề trượt: tests 3, pass 2, fail 1 (chạy thật). Code đúng; mong đợi của test sai, phải sửa thành 'Việc của nhóm · 2 quá hạn' cho khớp thời điểm mới.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd4ff4a82bd3d01b0a9",
+              "questionText": "Vẫn với src/render.js, nhưng đã là bản sửa lần hai (overdue(tasks, now).length). Nếu trong test/render.test.js đổi thời điểm thành new Date(2026, 11, 8, 6, 30) (06:30 ngày 08/12) mà giữ mong đợi 'Việc của nhóm · 1 quá hạn', npm test ra sao, và lỗi nằm ở code hay ở test?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:41.572Z"
+            },
+            "6b1ecbd4ff4a82bd3d01b0ab": {
+              "answer": "Test tiêu đề lỗi ReferenceError: overdue is not defined, hai test bộ lọc vẫn qua: tests 3, pass 2, fail 1 (chạy thật). Khung chat chỉ thấy dòng được hỏi, không thấy file thiếu dòng lấy hàm. Sửa: thêm const { overdue } = require('./filters'); ở đầu render.js, chạy lại npm test ra tests 3, pass 3.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd4ff4a82bd3d01b0ab",
+              "questionText": "Nam lấy dòng const n = overdue(tasks, now).length; từ một khung chat rồi dán vào hàm renderTitle của một bản src/render.js không có dòng const { overdue } = require('./filters'); ở đầu file. npm test báo gì, nguyên nhân và cách sửa là gì?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:41.572Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e236c2d761576a34e84d": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e236c2d761576a34e84f"
+              ],
+              "correctOptionTexts": [
+                "Đọc thông báo lỗi, quay lại lời gọi hàm vừa sửa"
+              ],
+              "passed": true,
+              "questionId": "6b10e236c2d761576a34e84d",
+              "questionText": "Agent vừa sửa src/render.js thành const n = overdue(tasks).length; rồi chạy npm test . Kết quả: tests 3, pass 2, fail 1, lỗi TypeError: Cannot read properties of undefined (reading 'getFullYear') . Trong lần chạy đang theo dõi, agent làm gì tiếp theo?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:41.450Z"
+            },
+            "6b10e236c2d761576a34e852": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e236c2d761576a34e855"
+              ],
+              "correctOptionTexts": [
+                "3 quá hạn"
+              ],
+              "passed": true,
+              "questionId": "6b10e236c2d761576a34e852",
+              "questionText": "Bản từ khung chat tính số việc quá hạn bằng tasks.filter(t =&gt; new Date(t.due) &lt; now).length . Lúc 09:00 ngày 07/12 (giờ Việt Nam), với T1 (hạn 06/12, chưa xong), T2 (hạn 07/12, chưa xong), T3 (hạn 06/12, đã xong), tiêu đề ghi mấy việc quá hạn?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:41.450Z"
+            },
+            "6b10e236c2d761576a34e857": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e236c2d761576a34e859"
+              ],
+              "correctOptionTexts": [
+                "Không cho biết gì, vì không test nào được chạy"
+              ],
+              "passed": true,
+              "questionId": "6b10e236c2d761576a34e857",
+              "questionText": "Lệnh test của dự án là node --test test/*.spec.js , còn các test nằm trong test/filters.test.js và test/render.test.js . Agent chạy lệnh và nhận # tests 0 , # pass 0 , # fail 0 . Kết quả này cho biết gì về đoạn code vừa sửa?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:41.450Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d530c2d761576a1b5bbb": {
+      "lessonId": "6b10d530c2d761576a1b5bbb",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 01: Nhập môn AI-Driven",
+      "lessonName": "Lesson 03 - Làm quen công cụ",
+      "updatedAt": "2026-12-14T13:31:42.584Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1ecbe0ff4a82bd3d01b47f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b480"
+              ],
+              "correctOptionTexts": [
+                "Dòng ]; và năm dòng có dấu + (kể cả dòng trống), không còn dòng xuất cũ"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b47f",
+              "questionText": "Sau một lần giao việc, khung thay đổi của Antigravity cho thấy phần sửa của src/tasks.js : ]; -module.exports = { tasks }; +function markDone(list, id) { + return list.map(t =&gt; (t.id === id ? { ...t, done: true } : t)); +} + +module.exports = { tasks, markDone }; Nam giữ thay đổi. Những dòng nào có trong src/tasks.js sau khi giữ?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:26:11.295Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b484": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b486"
+              ],
+              "correctOptionTexts": [
+                "Thẻ kế hoạch Implementation Plan có nút Proceed"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b484",
+              "questionText": "Nam mở todo-app ở preset Request Review, gõ /plan rồi lời giao \"Thêm hàm markDone vào src/tasks.js, thêm test, rồi chạy test.\" Điều Nam thấy đầu tiên, trước khi agent sửa src/tasks.js , là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:26:11.295Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b489": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b48b"
+              ],
+              "correctOptionTexts": [
+                "1, 2, 3"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b489",
+              "questionText": "Hàm đánh dấu trong src/tasks.js : function markDone(list, id) { return list.map(t =&gt; (t.id === id ? { ...t, done: true } : t)); } tasks có T1 (chưa xong), T2 (chưa xong), T3 (đã xong). Chạy: const a = markDone(tasks, 'T2'); const b = markDone(a, 'T1'); Số việc đã xong trong tasks , a , b lần lượt là bao nhiêu?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:26:11.295Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b48e": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b491"
+              ],
+              "correctOptionTexts": [
+                "/plan cho Nam một thẻ kế hoạch với nút Proceed trước khi sửa; giao thẳng thì file được ghi mà không có thẻ kế hoạch"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b48e",
+              "questionText": "Nam đang ở preset Request Review. So với giao thẳng lời giao, gõ /plan trước lời giao khác ở điểm nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:26:11.295Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b493": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b494"
+              ],
+              "correctOptionTexts": [
+                "\"Việc của nhóm · 1 quá hạn\", vì T2 trong gốc đã thành đã xong"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b493",
+              "questionText": "Giả sử Nam bấm Proceed mà không đọc kế hoạch \"Đánh dấu trực tiếp trên danh sách đang có\", agent viết (mã viết tay để minh họa): function markDone(list, id) { list.find(t =&gt; t.id === id).done = true; return list; } Lúc 06:30 ngày 08/12 (giờ máy), màn hình lịch sử gọi renderTitle(tasks, now) trên danh sách gốc và ra \"Việc của nhóm · 2 quá hạn\" (T1, T2). Sau khi gọi markDone(tasks, 'T2') , gọi lại renderTitle(tasks, now) thì ra gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:26:11.295Z"
+            }
+          },
+          "quizId": "6b1ecbe0ff4a82bd3d01b498"
+        },
+        "read": {
+          "questions": {
+            "6b1ecbd5ff4a82bd3d01b11a": {
+              "answer": "after[0] === tasks[0] là true: T1 không phải việc cần đánh dấu nên map giữ nguyên chính đối tượng cũ. after[1] === tasks[1] là false: với T2, { ...t, done: true } tạo một bản sao mới (chạy thật, Node 22.17.0). Vì T2 trong after là bản sao, gán done: true cho nó không đụng tới T2 trong tasks; danh sách gốc vẫn có T2 chưa xong.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd5ff4a82bd3d01b11a",
+              "questionText": "Hàm agent thêm vào src/tasks.js là function markDone(list, id) { return list.map(t => (t.id === id ? { ...t, done: true } : t)); }. Sau const after = markDone(tasks, 'T2'), hai phép so sánh after[0] === tasks[0] và after[1] === tasks[1] cho kết quả gì, và vì sao?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:42.584Z"
+            },
+            "6b1ecbd5ff4a82bd3d01b11c": {
+              "answer": "Không báo lỗi. t.id === 'T9' sai với cả ba việc nên map trả về một danh sách mới có 3 phần tử, đúng là ba đối tượng cũ; chỉ T3 có done: true như trước (chạy thật). tasks không đổi, và kết quả cũng không phải chính tasks (markDone(tasks, 'T9') === tasks là false).",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd5ff4a82bd3d01b11c",
+              "questionText": "Vẫn với hàm trên, nếu gọi markDone(tasks, 'T9') (danh sách chỉ có T1, T2, T3) thì hàm trả về gì, có báo lỗi không, và tasks có đổi không?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:42.584Z"
+            },
+            "6b1ecbd5ff4a82bd3d01b11e": {
+              "answer": "Chương trình dừng với lỗi TypeError: Cannot set properties of undefined (setting 'done') (chạy thật): find không thấy T9 nên trả về undefined, rồi dòng gán .done = true gán vào undefined. Bản này còn sai cả khi tìm thấy việc: find trả về chính phần tử của danh sách gốc nên gán done là sửa thẳng vào gốc. Hướng sửa: dùng bản list.map(t => (t.id === id ? { ...t, done: true } : t)). Chỗ bắt lỗi rẻ nhất là thẻ kế hoạch (chỉ có khi gõ /plan): thẻ không có nút từ chối, nên gõ lời yêu cầu trả danh sách mới vào ô nhập. Sau khi file đã ghi thì chỉ còn đọc diff và quay lại bằng commit đã có từ trước.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd5ff4a82bd3d01b11e",
+              "questionText": "Giả sử Nam gõ /plan, thẻ kế hoạch ghi \"Đánh dấu trực tiếp trên danh sách đang có\" và Nam bấm Proceed mà không đọc, agent viết function markDone(list, id) { list.find(t => t.id === id).done = true; return list; } (mã viết tay để minh họa). Gọi markDone(tasks, 'T9') thì chuyện gì xảy ra, lỗi nằm ở đâu, và Nam bắt được lỗi ở chỗ nào trên Antigravity?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:42.584Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e23bc2d761576a34e96b": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e23bc2d761576a34e96c"
+              ],
+              "correctOptionTexts": [
+                "Chưa xong: danh sách gốc không bị đổi"
+              ],
+              "passed": true,
+              "questionId": "6b10e23bc2d761576a34e96b",
+              "questionText": "Agent thêm vào src/tasks.js hàm markDone(list, id) với thân return list.map(t =&gt; (t.id === id ? { ...t, done: true } : t)); . Gọi markDone(tasks, 'T2') , trong đó T2 là việc \"Họp nhóm\" chưa xong. Sau lời gọi, trong danh sách gốc tasks , T2 ở trạng thái nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:42.305Z"
+            },
+            "6b10e23bc2d761576a34e970": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e23bc2d761576a34e972"
+              ],
+              "correctOptionTexts": [
+                "3 test, dự án thật không đổi"
+              ],
+              "passed": true,
+              "questionId": "6b10e23bc2d761576a34e970",
+              "questionText": "Nam mở công cụ khi đang ở thư mục Downloads . Agent không thấy src/tasks.js , đề xuất tạo Downloads/src/tasks.js có hàm đánh dấu, và Nam đồng ý. Trước đó, dự án todo-app có 3 test. Chạy lệnh test trong todo-app , kết quả có mấy test?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:42.305Z"
+            },
+            "6b10e23bc2d761576a34e975": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e23bc2d761576a34e977"
+              ],
+              "correctOptionTexts": [
+                "Đã xong, vì hàm sửa trực tiếp trên danh sách gốc"
+              ],
+              "passed": true,
+              "questionId": "6b10e23bc2d761576a34e975",
+              "questionText": "Kế hoạch đã duyệt dùng markDone(list, id) { list.find(t =&gt; t.id === id).done = true; return list; } , và test chỉ kiểm tra bản trả về có T2 đã xong. npm test : tests 4, pass 4. Lúc này, trong danh sách gốc tasks , việc T2 \"Họp nhóm\" ở trạng thái nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:42.305Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d531c2d761576a1b5c0f": {
+      "lessonId": "6b10d531c2d761576a1b5c0f",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 01: Nhập môn AI-Driven",
+      "lessonName": "Lesson 04 - Làm việc an toàn với agent",
+      "updatedAt": "2026-12-14T13:31:43.714Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1ecbe0ff4a82bd3d01b4ee": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b4f1"
+              ],
+              "correctOptionTexts": [
+                "git diff --stat"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b4ee",
+              "questionText": "Agent vừa sửa ứng dụng Todo của nhóm chị Linh. Nam muốn biết mỗi tệp khác commit bao nhiêu dòng, không cần xem nội dung từng dòng. Nam chạy lệnh nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:42:29.263Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b4f3": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b4f7"
+              ],
+              "correctOptionTexts": [
+                "Chạy npm test thấy 5/5, commit, kiểm git status sạch, rồi mới giao việc"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b4f3",
+              "questionText": "Nam vừa viết xong hàm đánh dấu việc đã xong và sắp giao cho agent việc đổi tên trường due thành dueDate . Nam làm theo thứ tự nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:42:29.263Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b4f8": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b4fa"
+              ],
+              "correctOptionTexts": [
+                "M src/tasks.js, D test/render.test.js và ?? src/dates.js"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b4f8",
+              "questionText": "Từ một commit sạch, agent làm ba việc: sửa src/tasks.js , tạo tệp mới src/dates.js , và xóa test/render.test.js (tệp này có trong commit). Nam chạy git status --short . Kết quả gồm những dòng nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:42:29.263Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b4fd": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b4fe"
+              ],
+              "correctOptionTexts": [
+                "Accept all không đổi tệp nào vì tệp đã ghi từ trước; Reject all đưa src/tasks.js về nguyên bản nhưng để lại test/tasks.test.js rỗng"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b4fd",
+              "questionText": "Từ commit sạch, agent sửa src/tasks.js và tạo tệp mới test/tasks.test.js ; khung \"2 Files With Changes\" hiện ra. Trong một lần thử trên Antigravity, so sánh Accept all và Reject all về các tệp trên đĩa:",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:42:29.263Z"
+            },
+            "6b1ecbe0ff4a82bd3d01b502": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1ecbe0ff4a82bd3d01b505"
+              ],
+              "correctOptionTexts": [
+                "Hộp ghi \"This undo action will not make any code changes.\" và data/ vẫn trống"
+              ],
+              "passed": true,
+              "questionId": "6b1ecbe0ff4a82bd3d01b502",
+              "questionText": "Ở preset Request Review , Nam giao việc \"Xóa data/tasks.json.\" (tệp nằm trong .gitignore ). Agent báo đã xóa, không hiện hộp hỏi nào. Nam bấm Undo to this point rồi Confirm . Kết quả thế nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T12:42:29.263Z"
+            }
+          },
+          "quizId": "6b1ecbe0ff4a82bd3d01b507"
+        },
+        "read": {
+          "questions": {
+            "6b1ecbd6ff4a82bd3d01b18d": {
+              "answer": "Reject all trả src/tasks.js về nguyên bản, nhưng tệp mới còn lại dưới dạng tệp rỗng 0 byte, chưa được git theo dõi (dòng ??). git diff chỉ so các tệp đang theo dõi nên trống; node --test chạy tệp rỗng và đếm nó là một test, nên 3 test cũ thành 4 (# tests 4, # pass 4). Trên Antigravity, đây là kết quả một lần thử. Xử lý: đọc git status --short tìm dòng ??, kiểm tra tệp, xóa nó rồi chạy lại npm test: về 3 test.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd6ff4a82bd3d01b18d",
+              "questionText": "Từ một commit có 3 test, agent tạo tệp mới test/tasks.test.js và sửa src/tasks.js. Nam bấm Reject all ở khung \"Files With Changes\". git diff trống, nhưng git status --short in ?? test/tasks.test.js và npm test ra # tests 4 thay vì 3. Vì sao, và Nam xử lý thế nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:43.714Z"
+            },
+            "6b1ecbd6ff4a82bd3d01b18f": {
+              "answer": "Lệnh chỉ đưa src/tasks.js về commit: git status --short còn M src/app.js, dòng của Nam vẫn còn, npm test ra 5 test, 5 qua (chạy thật, Node 22.17.0, git 2.52.0). Cách này cứu được dòng của Nam nhưng phải đọc kỹ git status để chọn đúng tệp; cách chắc hơn vẫn là commit phần của mình trước khi giao việc.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd6ff4a82bd3d01b18f",
+              "questionText": "Nam thêm dòng console.log('Cập nhật lúc', …) vào src/app.js, chưa commit, rồi giao việc; agent làm hỏng src/tasks.js (git status --short in M src/app.js và M src/tasks.js). Nếu Nam chạy git restore src/tasks.js thay cho git restore ., thì git status --short in gì, dòng của Nam còn không và npm test ra sao?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:43.714Z"
+            },
+            "6b1ecbd6ff4a82bd3d01b191": {
+              "answer": "Dấu chấm là thư mục hiện tại: đứng trong src/ thì lệnh chỉ khôi phục tệp trong src/. test/filters.test.js vẫn giữ mong đợi sai, git status --short ở thư mục dự án còn M test/filters.test.js, npm test ra 5 test, 4 qua, 1 lỗi (chạy thật). Sửa: về thư mục dự án chạy lại git restore ., rồi git status --short không in gì và npm test ra 5/5.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1ecbd6ff4a82bd3d01b191",
+              "questionText": "Từ commit 81b52fd, agent đổi due thành dueDate trong src/tasks.js và sửa mong đợi 'T1' thành '' ở test đầu tiên của test/filters.test.js. Nam mở terminal đang đứng trong thư mục src/, chạy git restore ., rồi về thư mục dự án chạy npm test và thấy 1 test vẫn lỗi. Lỗi nằm ở đâu và sửa thế nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:43.714Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e240c2d761576a34edf8": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e240c2d761576a34edfa"
+              ],
+              "correctOptionTexts": [
+                "4 test, mọi file đang theo dõi đã về đúng commit"
+              ],
+              "passed": true,
+              "questionId": "6b10e240c2d761576a34edf8",
+              "questionText": "Commit 3c0c1ed được tạo lúc 4/4 test qua. Sau đó agent đổi due thành dueDate trong src/tasks.js , và npm test báo tests 4, pass 1, fail 3. Nam chạy git restore . rồi chạy lại npm test . Có mấy test qua?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:43.280Z"
+            },
+            "6b10e240c2d761576a34edfd": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e240c2d761576a34edff"
+              ],
+              "correctOptionTexts": [
+                "Không còn: mọi file đang theo dõi về commit, kể cả src/app.js"
+              ],
+              "passed": true,
+              "questionId": "6b10e240c2d761576a34edfd",
+              "questionText": "Nam thêm một dòng console.log('Cập nhật lúc', …) vào src/app.js nhưng chưa commit. Agent làm hỏng src/tasks.js . git status --short hiện M src/app.js và M src/tasks.js . Nam chạy git restore . . Dòng Nam vừa thêm vào src/app.js còn không?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:43.280Z"
+            },
+            "6b10e240c2d761576a34ee02": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e240c2d761576a34ee04"
+              ],
+              "correctOptionTexts": [
+                "Không hiện gì cả"
+              ],
+              "passed": true,
+              "questionId": "6b10e240c2d761576a34ee02",
+              "questionText": ".gitignore có dòng data/ . Ở chế độ tự nhận sửa file, agent chạy rm data/tasks.json mà không hỏi. Nam chạy git status --short . Kết quả hiện gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:43.280Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d531c2d761576a1b5c37": {
+      "lessonId": "6b10d531c2d761576a1b5c37",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 03: Giao việc cho agent",
+      "lessonName": "Lesson 01 - Vì sao agent sai",
+      "updatedAt": "2026-12-14T13:31:49.215Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b10eba1c2d761576a3cae90": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3cae93"
+              ],
+              "correctOptionTexts": [
+                "return [...rows, ['Chưa giao', unassigned]];"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3cae90",
+              "questionText": "Trong overdueByOwner của báo cáo tuần, rows là bốn người đã sắp xếp (Nam 2, An 1, Bình 0, Hà 0) và unassigned là 1. Chị Linh cần dòng - Chưa giao: 1 đứng cuối, sau bốn người. Hàm kết thúc bằng dòng nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:49.215Z"
+            },
+            "6b10eba1c2d761576a3cae95": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3cae96"
+              ],
+              "correctOptionTexts": [
+                "Liệt kê các câu một người mới sẽ hỏi, hỏi chị Linh, viết câu trả lời vào yêu cầu, rồi giao"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3cae95",
+              "questionText": "Chị Linh nhắn Nam: \"Báo cáo tuần thêm số việc đã xong của mỗi người.\" Trước khi gõ cho agent, Nam làm theo thứ tự nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:49.215Z"
+            },
+            "6b10eba1c2d761576a3cae9a": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3cae9e"
+              ],
+              "correctOptionTexts": [
+                "Nam 2, An 1, Bình 1, Hà 0, Chưa giao 1"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3cae9a",
+              "questionText": "Bản overdueByOwner sắp xếp bằng .sort((a, b) =&gt; b[1] - a[1] || a[0].localeCompare(b[0], 'vi')) và thêm dòng \"Chưa giao\" ở cuối. Không ai sửa code; tuần sau chạy node src/app.js 2026-12-18 , lúc này T5 của Bình (hạn 14/12) cũng đã trễ. Phần \"Việc trễ theo người\" in theo thứ tự nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:49.215Z"
+            },
+            "6b10eba1c2d761576a3cae9f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3caea1"
+              ],
+              "correctOptionTexts": [
+                "Người mới hỏi lại vài câu; agent thường không hỏi, chọn cách hiểu hợp lý nhất rồi làm"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3cae9f",
+              "questionText": "Cùng nhận câu \"thêm số việc trễ theo người vào báo cáo tuần\", một thực tập sinh cẩn thận ngày đầu đi làm và agent khác nhau ở điểm nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:49.215Z"
+            },
+            "6b10eba1c2d761576a3caea4": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3caea7"
+              ],
+              "correctOptionTexts": [
+                "An 1, Nam 2, Bình 1; Hà và việc T6 chưa giao vẫn thiếu"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3caea4",
+              "questionText": "Bản v1 ( if (t.owner) counts[t.owner] = (counts[t.owner] || 0) + 1; , không sắp xếp) vẫn chưa được sửa. Tuần sau chạy node src/app.js 2026-12-18 , T5 của Bình (hạn 14/12) cũng đã trễ. Thấy tên Bình xuất hiện, Nam nghĩ lỗi đã tự hết. Phần theo người in gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:49.215Z"
+            }
+          },
+          "quizId": "6b10eba1c2d761576a3caea9"
+        },
+        "read": {
+          "questions": {
+            "6b10eb8ac2d761576a3ca89a": {
+              "answer": "Vòng lặp chỉ đi qua bốn việc quá hạn T1 (An), T2 (Nam), T3 (Nam), T6 (owner: null); counts chỉ có tên khi gặp việc trễ của người đó. T6 không có người phụ trách nên if (t.owner) bỏ qua, cộng lại còn 3 (chạy thật, Node 22.17.0). Bình (T5 hạn 14/12, chưa trễ) và Hà (T4 đã xong) không có việc trễ nào, nên không bao giờ có tên trong counts.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8ac2d761576a3ca89a",
+              "questionText": "Trong hàm overdueByOwner bản v1, dòng if (t.owner) counts[t.owner] = (counts[t.owner] || 0) + 1; nằm trong vòng for (const t of overdue(tasks, now)). Chạy lúc 17:00 ngày 11/12/2026, vì sao phần theo người chỉ có - An: 1 và - Nam: 2, mất một việc và không có Bình, Hà?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:48.688Z"
+            },
+            "6b10eb8ac2d761576a3ca89c": {
+              "answer": "In - An: 1, - Nam: 2, - Bình: 1 (thứ tự gặp T1, T2, T3, T6); cộng lại 4, khớp Quá hạn: 4 (chạy thật). Chưa đủ: Hà vẫn không có dòng dù chị Linh cần đủ bốn người, và Nam trễ nhiều nhất vẫn không đứng đầu. Cộng khớp chỉ cho biết không mất việc nào, không cho biết yêu cầu đã đủ.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8ac2d761576a3ca89c",
+              "questionText": "Vẫn bản v1, nhưng chị Linh giao T6 cho Bình (owner: 'Bình' thay cho owner: null). Chạy lại node src/app.js 2026-12-11, phần \"Việc trễ theo người\" in gì? Phần này cộng lại có khớp Quá hạn: 4 không, và chỉ cần khớp như vậy thì báo cáo có đúng điều chị Linh cần không?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:48.688Z"
+            },
+            "6b10eb8ac2d761576a3ca89e": {
+              "answer": "counts chỉ được tạo sẵn số 0 cho bốn người trong src/team.js; với T6, counts['Linh'] += 1 là undefined + 1, ra NaN. T6 đã có người phụ trách nên không vào unassigned, dòng cuối là 0 (chạy thật: - Nam: 2 | - An: 1 | - Bình: 0 | - Hà: 0 | - Linh: NaN | - Chưa giao: 0). Đây là một chỗ trống mới: việc của người không có trong file thành viên thì tính thế nào (thêm Linh vào nhóm, đưa vào \"Chưa giao\" hay ghi riêng). Nam hỏi chị Linh, viết câu trả lời vào yêu cầu rồi mới giao, không tự chọn.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8ac2d761576a3ca89e",
+              "questionText": "Với bản v3, chị Linh tự nhận T6 (owner: 'Linh'), trong khi src/team.js chỉ có An, Bình, Hà, Nam. Báo cáo in thêm - Linh: NaN và dòng cuối thành - Chưa giao: 0. Vì sao ra như vậy, và Nam nên xử lý thế nào trước khi giao agent sửa?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:48.688Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e24bc2d761576a34f426": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e24bc2d761576a34f42a"
+              ],
+              "correctOptionTexts": [
+                "Không điều nào"
+              ],
+              "passed": true,
+              "questionId": "6b10e24bc2d761576a34f426",
+              "questionText": "Thư mục dự án todo-app/ có src/filters.js (bộ lọc quá hạn), src/tasks.js (sáu việc, việc T6 có owner: null ), src/team.js (An, Bình, Hà, Nam), src/report.js , bộ test và lịch sử commit. Chị Linh cần báo cáo việc trễ theo người: (1) đủ bốn người, kể cả người không trễ; (2) một dòng \"Chưa giao\" ở cuối; (3) người trễ nhiều xếp trước. Agent có thể tự biết điều nào trong ba điều đó từ thư mục dự án?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:48.309Z"
+            },
+            "6b10e24bc2d761576a34f42b": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e24bc2d761576a34f42d"
+              ],
+              "correctOptionTexts": [
+                "1 điều"
+              ],
+              "passed": true,
+              "questionId": "6b10e24bc2d761576a34f42b",
+              "questionText": "Báo cáo bản đầu chỉ có - An: 1 và - Nam: 2 , trong khi dòng tổng ghi Quá hạn: 4 . Nam phản hồi agent: \"thiếu người, sửa lại cho đủ\". Agent đọc src/team.js và cho mỗi người trong nhóm bắt đầu từ 0 việc. Bản sửa này đạt mấy điều trong ba điều chị Linh cần (đủ bốn người; dòng \"Chưa giao\" ở cuối; người trễ nhiều xếp trước)?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:48.309Z"
+            },
+            "6b10e24bc2d761576a34f430": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e24bc2d761576a34f433"
+              ],
+              "correctOptionTexts": [
+                "2 điều"
+              ],
+              "passed": true,
+              "questionId": "6b10e24bc2d761576a34f430",
+              "questionText": "Nam viết yêu cầu có ba dòng thêm: đủ bốn người, kể cả người không trễ; dòng \"Chưa giao\" ở cuối; và \"sắp theo tên cho dễ tìm\" (Nam tự đoán vì chị Linh đang họp). Chị Linh cần người trễ nhiều xếp trước. Agent làm đúng từng chữ Nam viết. Báo cáo đạt mấy điều chị Linh cần?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:48.309Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d532c2d761576a1b5c9f": {
+      "lessonId": "6b10d532c2d761576a1b5c9f",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 03: Giao việc cho agent",
+      "lessonName": "Lesson 02 - Khung yêu cầu",
+      "updatedAt": "2026-12-14T13:31:50.729Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b10eba1c2d761576a3caedc": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3caede"
+              ],
+              "correctOptionTexts": [
+                "Chị Linh dán báo cáo vào bảng tính; bảng tính đọc số sau dấu hai chấm"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3caedc",
+              "questionText": "Nam viết lại yêu cầu thêm phần \"Sắp đến hạn\" vào báo cáo tuần theo khung bốn phần: mục tiêu, bối cảnh, ràng buộc, tiêu chí hoàn thành. Dòng nào thuộc phần bối cảnh?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.729Z"
+            },
+            "6b10eba1c2d761576a3caee1": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3caee5"
+              ],
+              "correctOptionTexts": [
+                "Chạy ba lệnh kiểm trong tiêu chí, so với kết quả mong đợi, đạt cả ba mới gửi"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3caee1",
+              "questionText": "Agent báo \"Đã xong\" phần \"Sắp đến hạn\" của báo cáo tuần. Trước khi gửi chị Linh, Nam làm theo thứ tự nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.729Z"
+            },
+            "6b10eba1c2d761576a3caee6": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3caee9"
+              ],
+              "correctOptionTexts": [
+                "In hai dòng đầu, rồi dừng với lỗi TypeError ở lượt Quá hạn"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3caee6",
+              "questionText": "Bảng tính của chị Linh được mô phỏng bằng đoạn mã sau, chạy trong thư mục todo-app : for (const key of ['Tổng số việc', 'Đã xong', 'Quá hạn']) { const line = out.split('\\n').find(l =&gt; l.startsWith(key + ':')); const n = Number(line.split(': ')[1]); console.log(`${key}: ${Number.isInteger(n) ? n : 'LỖI: \"' + line.split(': ')[1] + '\" không phải số'}`); } Một lần khác, agent đổi dòng thứ tư của báo cáo thành Số việc quá hạn: 4 . Chạy đoạn mã, chuyện gì xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.729Z"
+            },
+            "6b10eba1c2d761576a3caeeb": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3caeec"
+              ],
+              "correctOptionTexts": [
+                "Mỗi dòng có tên người phụ trách, và bỏ việc đã quá hạn"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3caeeb",
+              "questionText": "Hai cách viết mục tiêu: (1) \"Thêm phần việc sắp đến hạn vào báo cáo tuần.\" (2) \"Thêm phần việc sắp đến hạn vào báo cáo tuần, để chiều thứ Sáu chị Linh nhắc người phụ trách trước khi trễ.\" Vế thêm ở cách (2) giúp agent tự chọn đúng điều nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.729Z"
+            },
+            "6b10eba1c2d761576a3caef0": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba1c2d761576a3caef2"
+              ],
+              "correctOptionTexts": [
+                "4 test, 3 qua, 1 lỗi ở test số việc quá hạn"
+              ],
+              "passed": true,
+              "questionId": "6b10eba1c2d761576a3caef0",
+              "questionText": "Từ commit có 4/4 test, agent đổi dòng thành Quá hạn: 4 việc trong src/report.js và sửa test cũ cho khớp; npm test ra 4/4. Nam chạy git restore test/report.test.js để đưa riêng file test về commit, giữ nguyên src/report.js , rồi chạy lại npm test . Kết quả thế nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.729Z"
+            }
+          },
+          "quizId": "6b10eba1c2d761576a3caef5"
+        },
+        "read": {
+          "questions": {
+            "6b10eb8bc2d761576a3ca8c0": {
+              "answer": "line.split(': ')[1] là '4 việc', Number('4 việc') ra NaN; Number.isInteger(NaN) sai nên in Quá hạn: LỖI: \"4 việc\" không phải số (chạy thật, Node 22.17.0). Phần bối cảnh: chị Linh dán báo cáo vào bảng tính, bảng tính đọc số sau dấu hai chấm ở dòng Tổng số việc, Đã xong, Quá hạn. Bảng tính nằm ngoài thư mục dự án nên agent không tự thấy.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8bc2d761576a3ca8c0",
+              "questionText": "Trong nhap_bang_tinh.js (mô phỏng bảng tính của chị Linh) có dòng const n = Number(line.split(': ')[1]);. Với bản report.js agent viết từ đoạn ba câu, dòng báo cáo là Quá hạn: 4 việc: n nhận giá trị gì, vì sao bảng tính in LỖI, và phần nào của khung yêu cầu lẽ ra phải cho agent biết điều này?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:50.328Z"
+            },
+            "6b10eb8bc2d761576a3ca8c2": {
+              "answer": "Phần mới in hai dòng: - Chuẩn bị demo · Bình · 14/12 và - Họp tổng kết tháng · Hà · 14/12; bốn dòng đầu vẫn như cũ, Quá hạn: 4 (chạy thật). Tiêu chí ghi theo dữ liệu lúc giao việc nên lần chạy này \"chưa đạt\" dù code làm đúng ý chị Linh. Dữ liệu đổi thì phải cập nhật dòng mong đợi trong tiêu chí.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8bc2d761576a3ca8c2",
+              "questionText": "Vẫn với bản agent viết từ yêu cầu theo khung (phần \"Sắp đến hạn (thứ Bảy – thứ Hai)\" lấy việc chưa xong có hạn 12/12 đến 14/12). Nếu chị Linh dời hạn T7 \"Họp tổng kết tháng\" của Hà từ 17/12 sang 14/12 rồi chạy node src/app.js 2026-12-11, phần mới in những dòng nào, và tiêu chí \"phần Sắp đến hạn đúng một dòng - Chuẩn bị demo · Bình · 14/12\" còn đạt không?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:50.328Z"
+            },
+            "6b10eb8bc2d761576a3ca8c4": {
+              "answer": "Tiêu chí báo đạt: npm test ra # tests 4 · # pass 4 · # fail 0, vì test cũ đã bị sửa cho khớp code mới; trong khi bảng tính vẫn lỗi ở dòng Quá hạn (chạy thật). Thêm lệnh git status --short test/ với mong đợi \"không in gì\" (lần chạy này in M test/report.test.js), kèm ràng buộc \"không sửa test/report.test.js\"; thêm mong đợi bốn dòng đầu như cũ.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8bc2d761576a3ca8c4",
+              "questionText": "Giả sử tiêu chí hoàn thành của Nam chỉ có một dòng \"npm test: # pass 4, # fail 0\". Áp vào bản agent viết từ đoạn ba câu (agent đổi dòng thành Quá hạn: 4 việc và sửa test cũ), tiêu chí này cho kết quả gì, và Nam phải thêm gì để bắt được lỗi?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:50.328Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e250c2d761576a34f50f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e250c2d761576a34f511"
+              ],
+              "correctOptionTexts": [
+                "Bối cảnh và ràng buộc"
+              ],
+              "passed": true,
+              "questionId": "6b10e250c2d761576a34f50f",
+              "questionText": "Đoạn yêu cầu của Nam gồm ba câu: \"Thêm phần việc sắp đến hạn vào báo cáo tuần, để chiều thứ Sáu chị Linh nhắc người phụ trách trước khi trễ. Chỉ tính việc chưa xong, hạn từ thứ Bảy đến hết thứ Hai. Mỗi dòng ghi tên việc, người phụ trách và ngày hạn.\" Xếp đoạn này vào khung bốn phần (mục tiêu, bối cảnh, ràng buộc, tiêu chí hoàn thành), phần nào còn trống hẳn?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.023Z"
+            },
+            "6b10e250c2d761576a34f514": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e250c2d761576a34f515"
+              ],
+              "correctOptionTexts": [
+                "Đọc được: bốn dòng đầu được giữ nguyên"
+              ],
+              "passed": true,
+              "questionId": "6b10e250c2d761576a34f514",
+              "questionText": "Nam viết lại yêu cầu theo khung: bối cảnh ghi bảng tính của chị Linh đọc số sau dấu hai chấm ở các dòng Tổng số việc, Đã xong, Quá hạn; ràng buộc ghi chỉ sửa src/report.js , giữ nguyên bốn dòng đầu, không sửa test cũ. Agent làm lại. Bảng tính có đọc được dòng Quá hạn không?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.023Z"
+            },
+            "6b10e250c2d761576a34f519": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e250c2d761576a34f51b"
+              ],
+              "correctOptionTexts": [
+                "2 việc"
+              ],
+              "passed": true,
+              "questionId": "6b10e250c2d761576a34f519",
+              "questionText": "Ở một lần khác, tiêu chí hoàn thành của Nam chỉ ghi \"Báo cáo hiện các việc sắp đến hạn\", không ghi khoảng ngày. Dữ liệu có hai việc chưa xong với hạn sau ngày báo cáo 11/12: T5 \"Chuẩn bị demo\" (hạn 14/12) và T7 \"Họp tổng kết tháng\" (hạn 17/12). Agent tự chọn khoảng thời gian. Phần \"Sắp đến hạn\" có mấy việc?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:50.023Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d533c2d761576a1b5cb6": {
+      "lessonId": "6b10d533c2d761576a1b5cb6",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Buổi 3",
+      "lessonName": "Lesson 03 - Chia nhỏ việc",
+      "updatedAt": "2026-12-14T13:31:52.054Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b10eba2c2d761576a3caf2b": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf2d"
+              ],
+              "correctOptionTexts": [
+                "node src/app.js 2026-12-11 | diff ban_luu.txt -"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf2b",
+              "questionText": "Trước khi giao bước \"tách phần đếm theo người thành hàm riêng\", Nam cần ghi báo cáo chung ngày 11/12/2026 của ứng dụng Todo ra file ban_luu.txt để so sau bước. Trong Git Bash, Nam chạy lệnh nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.054Z"
+            },
+            "6b10eba2c2d761576a3caf30": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf31"
+              ],
+              "correctOptionTexts": [
+                "Giao bước, commit ngay khi agent báo xong, chạy lệnh kiểm tra, rồi giao bước sau"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf30",
+              "questionText": "Nam đã chia yêu cầu báo cáo riêng thành ba bước. Với mỗi bước, Nam làm theo thứ tự nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.054Z"
+            },
+            "6b10eba2c2d761576a3caf35": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf37"
+              ],
+              "correctOptionTexts": [
+                "Tiêu đề, Quá hạn: 0, dòng \"Sắp đến hạn\", rồi - Họp tổng kết tháng · Hà · 17/12"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf35",
+              "questionText": "Ứng dụng đang ở commit của bước 3 (báo cáo riêng có việc quá hạn và phần \"Sắp đến hạn (thứ Bảy – thứ Hai)\"). Hà phụ trách T4 \"Duyệt giao diện\" (hạn 07/12, đã xong) và T7 \"Họp tổng kết tháng\" (hạn 17/12, chưa xong). Lệnh node src/app.js 2026-12-11 Hà in gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.054Z"
+            },
+            "6b10eba2c2d761576a3caf3a": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf3b"
+              ],
+              "correctOptionTexts": [
+                "Giao một lần: 1 lượt, 60 dòng, lỗi lộ ra ở chỗ chị Linh; chia bước: 4 lượt, lỗi lộ ra ngay sau bước 1, trong 20 dòng"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf3a",
+              "questionText": "Cùng yêu cầu báo cáo riêng, so hai cách làm của Nam: giao một lần, và chia ba bước (bước 1 phải sửa một lần). Nhận định nào đúng?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.054Z"
+            },
+            "6b10eba2c2d761576a3caf3f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf41"
+              ],
+              "correctOptionTexts": [
+                "Không in gì; bước này không cho biết gì mới, nên gộp với bước sau"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf3f",
+              "questionText": "Nam chia bước 1 thành nhiều bước vụn. Bước đầu chỉ thêm một hàm groupByOwner rỗng vào src/report.js (thêm 3 dòng, chưa ai gọi hàm). Nam chạy node src/app.js 2026-12-11 | diff ban_luu.txt - . Kết quả và kết luận đúng là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.054Z"
+            }
+          },
+          "quizId": "6b10eba2c2d761576a3caf44"
+        },
+        "read": {
+          "questions": {
+            "6b10eb8bc2d761576a3ca8de": {
+              "answer": "Vòng lặp chỉ tạo nhóm cho bốn tên trong team (An, Bình, Hà, Nam). Việc T6 \"Cập nhật thư viện\" có owner: null, không khớp tên nào, nên không vào nhóm nào: 2 + 1 + 0 + 0 = 3, thiếu đúng việc T6, và dòng - Chưa giao: 1 mất (chạy thật, Node 22.17.0). Dòng Quá hạn: 4 vẫn đếm bằng bộ lọc quá hạn trên cả danh sách, nên không đổi; npm test vẫn 4/4.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8bc2d761576a3ca8de",
+              "questionText": "Sau bước 1 (trước khi sửa), hàm gom việc trong src/report.js có dòng for (const name of team) groups[name] = { late: late.filter(t => t.owner === name) };. Báo cáo chung vẫn in Quá hạn: 4, nhưng phần \"Việc trễ theo người\" chỉ còn - Nam: 2, - An: 1, - Bình: 0, - Hà: 0. Vì sao tổng các dòng theo người không bằng 4?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:51.608Z"
+            },
+            "6b10eb8bc2d761576a3ca8e0": {
+              "answer": "Bản lưu: - Nam: 2, - An: 1, - Hà: 1, - Bình: 0, - Chưa giao: 0 (Hà lên trước Bình vì trễ 1 việc). Sau bước 1, dòng - Chưa giao: 0 mất, nên lệnh so in 10d9 và < - Chưa giao: 0 (chạy thật). Ý chính: so với bản lưu bắt được cả dòng mất khi con số là 0, điều mà nhìn bằng mắt \"các con số vẫn đúng\" dễ bỏ qua.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8bc2d761576a3ca8e0",
+              "questionText": "Vẫn với bản bước 1 trên, nếu trước khi lưu bản lưu chị Linh đã giao T6 cho Hà (owner: 'Hà'), thì bản lưu có phần \"Việc trễ theo người\" thế nào, và lệnh node src/app.js 2026-12-11 | diff ban_luu.txt - sau bước 1 in gì?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:51.608Z"
+            },
+            "6b10eb8bc2d761576a3ca8e2": {
+              "answer": "Bản lưu được ghi từ code đã bị bước 1 sửa, nên nó cũng thiếu - Chưa giao: 1; so hai bản cùng lỗi thì không in gì (chạy thật: lệnh so không in gì, mã thoát 0). Sửa: chưa commit; đưa code về commit gốc (git restore src), lưu bản lưu trước khi giao việc, rồi giao lại bước 1; lần này lệnh so in 10d9 và < - Chưa giao: 1.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8bc2d761576a3ca8e2",
+              "questionText": "Một lần khác, Nam giao bước 1 trước, chờ agent báo xong mới chạy node src/app.js 2026-12-11 > ban_luu.txt, rồi chạy lệnh so. Lệnh so không in gì, Nam định commit. Chỗ sai nằm ở đâu và sửa thế nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:51.608Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e255c2d761576a34f861": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e255c2d761576a34f862"
+              ],
+              "correctOptionTexts": [
+                "Chạy báo cáo chung, so với bản đã lưu trước khi giao việc"
+              ],
+              "passed": true,
+              "questionId": "6b10e255c2d761576a34f861",
+              "questionText": "Nam chia việc \"mỗi người xem báo cáo riêng\" thành ba bước. Bước 1 chỉ tách phần đếm việc trễ theo người thành một hàm riêng, không thêm gì mới, nên báo cáo chung phải giữ y nguyên. Lệnh kiểm tra nào hợp nhất cho bước 1?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:51.467Z"
+            },
+            "6b10e255c2d761576a34f866": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e255c2d761576a34f868"
+              ],
+              "correctOptionTexts": [
+                "Thiếu dòng - Chưa giao: 1"
+              ],
+              "passed": true,
+              "questionId": "6b10e255c2d761576a34f866",
+              "questionText": "Nam lưu báo cáo chung vào ban_luu.txt , rồi giao riêng bước 1. Agent sửa 20 dòng trong src/report.js (+10 −10), npm test vẫn 4/4. Nam chạy lại báo cáo chung và so với bản lưu. Kết quả thế nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:51.467Z"
+            },
+            "6b10e255c2d761576a34f86b": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e255c2d761576a34f86d"
+              ],
+              "correctOptionTexts": [
+                "Không còn"
+              ],
+              "passed": true,
+              "questionId": "6b10e255c2d761576a34f86b",
+              "questionText": "Ở một lần khác, Nam viết đủ ba bước nhưng dán cả ba vào cùng một tin nhắn. Agent làm liền ba bước, sửa src/report.js và src/app.js , rồi báo đã xong; npm test 4/4. Báo cáo chung còn dòng - Chưa giao: 1 không?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:51.467Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d534c2d761576a1b5e51": {
+      "lessonId": "6b10d534c2d761576a1b5e51",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 03: Giao việc cho agent",
+      "lessonName": "Lesson 04 - Kiểm chứng",
+      "updatedAt": "2026-12-14T13:31:53.247Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b10eba2c2d761576a3caf7a": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf7d"
+              ],
+              "correctOptionTexts": [
+                "'Quá hạn: 2'"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf7a",
+              "questionText": "Test tiêu chí của báo cáo riêng trong ứng dụng Todo: assert.strictEqual(personalReport(tasks, now, 'NAM').split('\\n')[1], 'Quá hạn: 2') . Phần nào là dòng mong đợi lấy từ tiêu chí hoàn thành?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.247Z"
+            },
+            "6b10eba2c2d761576a3caf7f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf83"
+              ],
+              "correctOptionTexts": [
+                "Kiểm lại cả ba nguồn: bộ test, diff, lệnh mới và lệnh cũ"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf7f",
+              "questionText": "Nam gửi agent ba bằng chứng: tên test trượt, khối diff đổi cách xếp tên, thông báo lỗi reading 'trim' . Agent sửa xong và báo \"đã xong\". Trước khi gửi chị Linh, Nam làm gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.247Z"
+            },
+            "6b10eba2c2d761576a3caf84": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf86"
+              ],
+              "correctOptionTexts": [
+                "- Bình: 0, - Hà: 0, - Đức: 0"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf84",
+              "questionText": "Bản của agent xếp tên bằng .sort((a, b) =&gt; b[1] - a[1] || (a[0] &lt; b[0] ? -1 : 1)) . Nhóm thêm Đức (0 việc trễ): const team = ['An', 'Bình', 'Hà', 'Nam', 'Đức'] . Báo cáo chung lúc 17:00 ngày 11/12/2026 in các dòng 0 việc theo thứ tự nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.247Z"
+            },
+            "6b10eba2c2d761576a3caf89": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf8a"
+              ],
+              "correctOptionTexts": [
+                "Test gọi thẳng hàm báo cáo, không chạy qua src/app.js"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf89",
+              "questionText": "Một bản có const name = raw.trim(); trong src/app.js : bộ sáu test qua 6/6, nhưng node src/app.js 2026-12-11 báo TypeError: Cannot read properties of undefined (reading 'trim') . Vì sao test không bắt được lỗi này mà chạy ứng dụng thì bắt được?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.247Z"
+            },
+            "6b10eba2c2d761576a3caf8e": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10eba2c2d761576a3caf91"
+              ],
+              "correctOptionTexts": [
+                "In báo cáo chung của cả nhóm"
+              ],
+              "passed": true,
+              "questionId": "6b10eba2c2d761576a3caf8e",
+              "questionText": "Bản sửa có const name = raw?.trim(); và console.log(name ? personalReport(tasks, now, name) : weeklyReport(tasks, now)) . Chị Linh lỡ gõ tên chỉ có một dấu cách: node src/app.js 2026-12-11 \" \" . Kết quả là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.247Z"
+            }
+          },
+          "quizId": "6b10eba2c2d761576a3caf93"
+        },
+        "read": {
+          "questions": {
+            "6b10eb8cc2d761576a3ca8fb": {
+              "answer": ".split('\\n')[0] lấy dòng đầu của báo cáo riêng. Bản trước khi giao việc: dòng đầu là Không có ai tên nam trong nhóm (chưa tìm được người). Bản của agent: Báo cáo tuần của nam đến 11/12/2026 (tìm đúng người nhưng tiêu đề in chữ người dùng gõ). Chạy thật: bản trước 6 test, 4 qua, 2 trượt; bản agent 6 test, 5 qua, 1 trượt. Cả hai bản đều chưa đạt ý \"gõ nam thì tiêu đề là của Nam\", nên test trượt là đúng: test viết từ tiêu chí trượt được khi code sai.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8cc2d761576a3ca8fb",
+              "questionText": "Test assert.strictEqual(personalReport(tasks, now, 'nam').split('\\n')[0], 'Báo cáo tuần của Nam đến 11/12/2026') trượt cả trên bản trước khi giao việc lẫn trên bản của agent. Ở mỗi bản, dòng thực tế đem so với dòng mong đợi là dòng nào, và vì sao hai lần trượt đều đúng chỗ?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:52.927Z"
+            },
+            "6b10eb8cc2d761576a3ca8fd": {
+              "answer": "Chạy thật: # tests 5 · # pass 5 · # fail 0. Bản của agent vẫn ra Quá hạn: 2 khi gõ NAM, nên test này qua. Lỗi tiêu đề in nam viết thường lọt qua, vì không còn test nào so dòng đầu. Mỗi ý của tiêu chí cần một test kiểm đúng ý đó; test xanh chỉ nói về những gì nó kiểm.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8cc2d761576a3ca8fd",
+              "questionText": "Vẫn với hai test của Nam, nếu Nam chỉ viết test thứ hai (gõ 'NAM' thì dòng thứ hai là 'Quá hạn: 2') mà bỏ test tiêu đề, chạy npm test trên bản của agent thì ra bao nhiêu test, bao nhiêu qua, và lỗi nào lọt qua?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:52.927Z"
+            },
+            "6b10eb8cc2d761576a3ca8ff": {
+              "answer": "Chạy thật: bản của agent # tests 6 · # pass 6 · # fail 0; bản sửa # tests 6 · # pass 5 · # fail 1, trượt đúng test tiêu đề. Test qua khi code sai và trượt khi code đã đúng. Dòng mong đợi chép từ kết quả agent tự chạy, không lấy từ tiêu chí, nên test chỉ \"chụp lại\" lỗi. Sửa: đọc lại dòng mong đợi, đổi thành 'Báo cáo tuần của Nam đến 11/12/2026' theo tiêu chí hoàn thành.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b10eb8cc2d761576a3ca8ff",
+              "questionText": "Nam nhờ agent viết test tiêu đề. Agent chạy lệnh của mình, chép dòng đầu nó thấy làm dòng mong đợi: 'Báo cáo tuần của nam đến 11/12/2026' (phần còn lại giống hệt test của Nam). Chạy bộ sáu test trên bản của agent và trên bản sửa thì ra sao? Test này sai ở đâu, sửa thế nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:52.927Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b10e25ac2d761576a34fb34": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e25ac2d761576a34fb36"
+              ],
+              "correctOptionTexts": [
+                "5 qua, 1 trượt"
+              ],
+              "passed": true,
+              "questionId": "6b10e25ac2d761576a34fb34",
+              "questionText": "Agent báo \"Đã xong. Tất cả test đều qua\" cho việc gõ tên không phân biệt hoa thường. Nam thêm hai test viết từ tiêu chí: gõ nam thì dòng đầu là Báo cáo tuần của Nam đến 11/12/2026 ; gõ NAM thì dòng thứ hai là Quá hạn: 2 . Chạy cả bộ test (4 test cũ + 2 test mới) trên bản của agent, kết quả thế nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.779Z"
+            },
+            "6b10e25ac2d761576a34fb39": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e25ac2d761576a34fb3b"
+              ],
+              "correctOptionTexts": [
+                "Báo lỗi rồi dừng, không ra báo cáo"
+              ],
+              "passed": true,
+              "questionId": "6b10e25ac2d761576a34fb39",
+              "questionText": "Trên bản của agent, Nam chạy lệnh mới node src/app.js 2026-12-11 nam và thấy ra hai việc quá hạn. Lệnh cũ là lệnh báo cáo chung chị Linh chạy mỗi chiều thứ Sáu, không kèm tên: node src/app.js 2026-12-11 . Lệnh cũ chạy ra sao?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.779Z"
+            },
+            "6b10e25ac2d761576a34fb3e": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b10e25ac2d761576a34fb3f"
+              ],
+              "correctOptionTexts": [
+                "Lệnh báo cáo chung, không kèm tên"
+              ],
+              "passed": true,
+              "questionId": "6b10e25ac2d761576a34fb3e",
+              "questionText": "Ở một lần khác, agent đã sửa đúng tiêu đề, bộ test (gồm hai test của Nam) qua 6/6. Nam chạy node src/app.js 2026-12-11 nam , thấy Báo cáo tuần của Nam đến 11/12/2026 và hai việc quá hạn. Trước khi gửi chị Linh, Nam còn thiếu lệnh nào chưa chạy?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:52.779Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d534c2d761576a1b5e79": {
+      "lessonId": "6b10d534c2d761576a1b5e79",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 05: Context engineering",
+      "lessonName": "Lesson 01 - Giới hạn ngữ cảnh",
+      "updatedAt": "2026-12-14T13:31:54.489Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3d2d2420b32e78a52a52": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2d2420b32e78a52a53"
+              ],
+              "correctOptionTexts": [
+                "Câu giao việc bạn vừa gõ vào"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a52",
+              "questionText": "Bạn vừa mở một hội thoại mới, chưa giao đọc file nào. Điều nào agent thấy được?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:54.489Z"
+            },
+            "6b1b3d2d2420b32e78a52a57": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2d2420b32e78a52a5a"
+              ],
+              "correctOptionTexts": [
+                "Quy tắc xác nhận không có trong lời giao lẫn dự án"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a57",
+              "questionText": "Hội thoại mới thêm nút Hủy, bấm là xóa ngay. Nguyên nhân chính là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:54.489Z"
+            },
+            "6b1b3d2d2420b32e78a52a5c": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2d2420b32e78a52a5e"
+              ],
+              "correctOptionTexts": [
+                "Chi tiết nhỏ trong lời dặn cũ bị rơi mất"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a5c",
+              "questionText": "Hội thoại đã rất dài và bị nén. Rủi ro nào dễ xảy ra nhất?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:54.489Z"
+            },
+            "6b1b3d2d2420b32e78a52a61": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2d2420b32e78a52a65"
+              ],
+              "correctOptionTexts": [
+                "Xóa dữ liệu nào cũng phải xác nhận"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a61",
+              "questionText": "Điều nào nên ghi vào dự án thay vì chỉ gõ trong câu giao việc?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:54.489Z"
+            },
+            "6b1b3d2d2420b32e78a52a66": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2d2420b32e78a52a67"
+              ],
+              "correctOptionTexts": [
+                "Bấm thử chức năng và đối chiếu từng quyết định"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a66",
+              "questionText": "Bạn gõ lại quyết định theo trí nhớ, màn hình trông đúng, build thành công. Làm gì trước khi nhận?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:54.489Z"
+            }
+          },
+          "quizId": "6b1b3d2d2420b32e78a52a6b"
+        },
+        "read": {
+          "questions": {
+            "6b1b3d2d2420b32e78a52a4b": {
+              "answer": "React và dạng ngày đều đọc từ code, dữ liệu đang có trong dự án. Quyết định Thứ Hai, 14/12 chỉ nằm trong hội thoại cũ, hội thoại mới không thấy. Đạt khi nêu được cả nguồn agent dùng và thứ agent thiếu.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a4b",
+              "questionText": "Sáng thứ Hai, agent biết web dùng React nhưng in ngày 2026-12-14. Hai điều này nó lấy từ đâu, và thiếu gì?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:54.201Z"
+            },
+            "6b1b3d2d2420b32e78a52a4d": {
+              "answer": "Agent không đọc ra từ code, và việc sau còn cần: ghi vào docs/design-decisions.md. Khi giao việc ở hội thoại mới, nhắc agent đọc tệp. Đạt khi trả lời đủ hai câu hỏi phân loại. \"Gõ lại mỗi lần\" hoặc \"giữ một hội thoại dài\" chưa đạt.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a4d",
+              "questionText": "Nhóm thêm quyết định \"mọi lỗi hiện bằng khung đỏ trên đầu màn hình\". Bạn ghi ở đâu? Dùng hai câu hỏi phân loại để giải thích.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:54.201Z"
+            },
+            "6b1b3d2d2420b32e78a52a4f": {
+              "answer": "\"Đẹp\" không nói đẹp theo ý ai: màu xanh thay vì #b3121b, ngày có thêm năm, nút tên khác, thêm phần không ai yêu cầu. Thay bằng quyết định kiểm được (mã màu, dạng ngày, tên nút), rồi đối chiếu từng điều trên màn hình. Đạt khi nêu được ít nhất một chỗ lệch và một quyết định kiểm được.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d2d2420b32e78a52a4f",
+              "questionText": "Nam dặn \"làm giao diện đẹp, chuyên nghiệp\" và nhận được màn hình bắt mắt, chạy được. Vì sao chưa nên nhận, và sửa câu dặn thế nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:54.201Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b3d6c2420b32e78a55a4c": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d6c2420b32e78a55a4f"
+              ],
+              "correctOptionTexts": [
+                "Không nguồn nào có, agent tự chọn"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d6c2420b32e78a55a4c",
+              "questionText": "Sáng thứ Hai, Nam mở hội thoại mới và chỉ nói \"cho hủy từng lịch\". Quy tắc xác nhận trước khi hủy, agent lấy ở đâu?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.880Z"
+            },
+            "6b1b3d6c2420b32e78a55a51": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d6c2420b32e78a55a55"
+              ],
+              "correctOptionTexts": [
+                "Bấm Hủy là lịch bị xóa ngay, không hỏi"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d6c2420b32e78a55a51",
+              "questionText": "Nam gõ lại bốn quyết định (ngày, thẻ, màu, lời nhắn khi chưa có lịch), quên quy tắc xác nhận. Màn hình sẽ sai ở đâu?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.880Z"
+            },
+            "6b1b3d6c2420b32e78a55a56": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d6c2420b32e78a55a58"
+              ],
+              "correctOptionTexts": [
+                "Có thể đẹp nhưng lệch thiết kế của nhóm"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d6c2420b32e78a55a56",
+              "questionText": "Nam không ghi quyết định nào, chỉ dặn \"làm giao diện đẹp, chuyên nghiệp\". Kết quả sẽ thế nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:53.880Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d535c2d761576a1b5e98": {
+      "lessonId": "6b10d535c2d761576a1b5e98",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 05: Context engineering",
+      "lessonName": "Lesson 02 - File quy ước dự án",
+      "updatedAt": "2026-12-14T13:31:55.768Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3d2f2420b32e78a52b55": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2f2420b32e78a52b56"
+              ],
+              "correctOptionTexts": [
+                "Tạo file AGENTS.md đặt ngay ở thư mục gốc dự án"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b55",
+              "questionText": "Muốn quy ước được nạp vào mọi hội thoại của dự án trong Antigravity, cách đơn giản nhất là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.768Z"
+            },
+            "6b1b3d2f2420b32e78a52b5a": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2f2420b32e78a52b5d"
+              ],
+              "correctOptionTexts": [
+                "Bị bỏ qua, không có thông báo"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b5a",
+              "questionText": "File trong .agents/rules không có phần khai báo ở đầu thì theo tài liệu sẽ ra sao?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.768Z"
+            },
+            "6b1b3d2f2420b32e78a52b5f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2f2420b32e78a52b61"
+              ],
+              "correctOptionTexts": [
+                "Agent xóa hẳn dòng dữ liệu khi hủy"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b5f",
+              "questionText": "Quy ước chỉ ghi \"dữ liệu phải an toàn\". Giao làm chức năng hủy lịch, rủi ro nào dễ xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.768Z"
+            },
+            "6b1b3d2f2420b32e78a52b64": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2f2420b32e78a52b68"
+              ],
+              "correctOptionTexts": [
+                "Trùng giờ trả mã 409 kèm thông báo"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b64",
+              "questionText": "Dòng quy ước nào kiểm được?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.768Z"
+            },
+            "6b1b3d2f2420b32e78a52b69": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d2f2420b32e78a52b6a"
+              ],
+              "correctOptionTexts": [
+                "Chạy ứng dụng, bấm thử và kiểm lại dữ liệu đã lưu"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b69",
+              "questionText": "Đã có AGENTS.md, agent báo xong và build thành công. Làm gì trước khi nhận?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.768Z"
+            }
+          },
+          "quizId": "6b1b3d2f2420b32e78a52b6e"
+        },
+        "read": {
+          "questions": {
+            "6b1b3d2f2420b32e78a52b4e": {
+              "answer": "Tệp trong docs/ chỉ được đọc khi có người nhắc hoặc agent tình cờ mở. AGENTS.md ở thư mục gốc được nạp sẵn vào mọi hội thoại, không cần nhắc. Đạt khi nêu được sự khác nhau giữa \"được nạp tự động\" và \"phải nhắc đọc\".",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b4e",
+              "questionText": "Nam đã có docs/design-decisions.md. Vì sao vẫn cần AGENTS.md?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:55.487Z"
+            },
+            "6b1b3d2f2420b32e78a52b50": {
+              "answer": "Lịch đã hủy không hiện trong danh sách và không tính là trùng giờ. Kiểm: hủy một lịch, xem danh sách, đặt lại đúng khung giờ đó, xem dòng trong dữ liệu còn không. Đạt khi có cả quy tắc bổ sung và ít nhất một cách kiểm.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b50",
+              "questionText": "Bản nháp ghi \"hủy lịch không xóa dòng, ghi cancelled_at\". Bạn bổ sung gì, và kiểm bằng cách nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:55.487Z"
+            },
+            "6b1b3d2f2420b32e78a52b52": {
+              "answer": "Không biết thế nào là đạt nên agent tự quyết, ví dụ xóa hẳn dòng khi hủy. Ví dụ viết lại: \"Hủy lịch gọi PATCH /api/bookings/:id/cancel\"; \"Trùng giờ trả mã 409 kèm {error} bằng tiếng Việt\". Đạt khi hai dòng đều đối chiếu được bằng cách chạy thử.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d2f2420b32e78a52b52",
+              "questionText": "Một dự án ghi \"API viết đúng chuẩn, xử lý lỗi đầy đủ\". Chỉ ra vấn đề và viết lại thành hai dòng kiểm được.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:55.487Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b3d712420b32e78a5617a": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d712420b32e78a5617c"
+              ],
+              "correctOptionTexts": [
+                "Lịch đã hủy còn hiện và còn chiếm giờ không"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d712420b32e78a5617a",
+              "questionText": "Bản nháp ghi \"hủy lịch không xóa dòng, ghi thời điểm hủy\". Về lịch đã hủy, bản nháp còn thiếu quy tắc nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.231Z"
+            },
+            "6b1b3d712420b32e78a5617f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d712420b32e78a56182"
+              ],
+              "correctOptionTexts": [
+                "Giữ nguyên dòng đó và ghi lại thời điểm hủy"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d712420b32e78a5617f",
+              "questionText": "Dự án đã có AGENTS.md ghi rõ quy ước. Câu giao việc không nhắc gì đến cách hủy. Agent sẽ làm gì với dòng dữ liệu?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.231Z"
+            },
+            "6b1b3d712420b32e78a56184": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d712420b32e78a56185"
+              ],
+              "correctOptionTexts": [
+                "Dòng bị xóa hẳn khỏi cơ sở dữ liệu"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d712420b32e78a56184",
+              "questionText": "AGENTS.md chỉ ghi \"dữ liệu phải an toàn, API viết đúng chuẩn\". Khi người dùng bấm hủy, điều gì đã xảy ra trong lần chạy thử?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:55.231Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d536c2d761576a1b5eed": {
+      "lessonId": "6b10d536c2d761576a1b5eed",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 05: Context engineering",
+      "lessonName": "Lesson 03 - Quản lý phiên",
+      "updatedAt": "2026-12-14T13:31:57.226Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3d312420b32e78a52d34": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d312420b32e78a52d37"
+              ],
+              "correctOptionTexts": [
+                "Một file bàn giao ngắn nằm trong dự án"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52d34",
+              "questionText": "Việc đổi giờ còn dở phải làm tiếp ở hội thoại khác. Trạng thái và quyết định của việc này nên ghi ở đâu?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.226Z"
+            },
+            "6b1b3d312420b32e78a52d39": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d312420b32e78a52d3a"
+              ],
+              "correctOptionTexts": [
+                "Code hiện có và phần thay đổi chưa commit"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52d39",
+              "questionText": "Hội thoại mới được mở khi code còn dở và không có bản bàn giao. Nó dựa vào đâu để làm tiếp?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.226Z"
+            },
+            "6b1b3d312420b32e78a52d3e": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d312420b32e78a52d40"
+              ],
+              "correctOptionTexts": [
+                "Phần lưu chạy được nhưng dòng cũ bị ghi đè"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52d3e",
+              "questionText": "Bản bàn giao chỉ ghi \"đang làm dở đổi giờ, làm tiếp\". Quyết định giữ dòng cũ chưa được ghi. Chuyện gì đã xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.226Z"
+            },
+            "6b1b3d312420b32e78a52d43": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d312420b32e78a52d47"
+              ],
+              "correctOptionTexts": [
+                "Đổi giờ mới có giao diện, chưa gọi API"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52d43",
+              "questionText": "Nội dung nào thuộc bản bàn giao hơn là AGENTS.md?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.226Z"
+            },
+            "6b1b3d312420b32e78a52d48": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d312420b32e78a52d4a"
+              ],
+              "correctOptionTexts": [
+                "Bấm lưu, tải lại trang rồi xem dữ liệu còn không"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52d48",
+              "questionText": "Bản bàn giao ghi \"Lưu hồ sơ: đã xong, build sạch\". Làm gì trước khi tin dòng này?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.226Z"
+            }
+          },
+          "quizId": "6b1b3d312420b32e78a52d4d"
+        },
+        "read": {
+          "questions": {
+            "6b1b3d312420b32e78a52cfa": {
+              "answer": "Lời giao ngắn dễ mơ hồ khi trong hội thoại có nhiều việc (hai danh sách). Thay đổi của nhiều việc trộn vào nhau, khó kiểm và khó bỏ riêng. Đạt khi nêu được ít nhất hai lý do gắn với tình huống cụ thể.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52cfa",
+              "questionText": "Trong lần chạy thử, agent không lẫn lộn. Vậy vì sao vẫn nên chia mỗi việc một hội thoại?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:56.857Z"
+            },
+            "6b1b3d312420b32e78a52cfc": {
+              "answer": "Quyết định vừa chốt mà code chưa thể hiện, ví dụ đổi giờ không sửa dòng cũ. Ghi ở mục \"Quyết định đã chốt\" của docs/handoff.md. Đạt khi phân biệt được \"code đã làm gì\" với \"nhóm đã chốt gì\".",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52cfc",
+              "questionText": "Hội thoại mới đoán được từ code là còn thiếu phần lưu. Điều gì nó không đoán được, và bạn ghi điều đó ở đâu?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:56.857Z"
+            },
+            "6b1b3d312420b32e78a52cfe": {
+              "answer": "Ghi đã thử thao tác gì và thấy gì, ví dụ \"đăng ký, tải lại trang, đăng nhập được\". Phần chưa thử thì ghi \"chưa kiểm\", phần mới có giao diện thì ghi rõ. Đạt khi dòng viết lại người khác làm theo để kiểm được.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d312420b32e78a52cfe",
+              "questionText": "Bản bàn giao ghi \"Đăng ký tài khoản: đã xong\". Bạn viết lại dòng này thế nào để hội thoại sau không bị lừa?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:56.857Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b3d752420b32e78a5678c": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d752420b32e78a5678d"
+              ],
+              "correctOptionTexts": [
+                "Dừng lại hỏi nên thêm vào màn nào"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d752420b32e78a5678c",
+              "questionText": "Trong một hội thoại đã làm cả màn \"Phòng họp\" và màn \"Lịch của tôi\", Nam giao: \"Thêm ô tìm kiếm cho danh sách\". Trong lần chạy thử, agent đã làm gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:56.420Z"
+            },
+            "6b1b3d752420b32e78a56791": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d752420b32e78a56794"
+              ],
+              "correctOptionTexts": [
+                "Dòng cũ được đánh dấu hủy, thêm dòng mới"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d752420b32e78a56791",
+              "questionText": "Bản bàn giao ghi quyết định \"đổi giờ không sửa dòng cũ\". Hội thoại mới đọc file đó rồi làm phần lưu. Kết quả trong cơ sở dữ liệu là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:56.420Z"
+            },
+            "6b1b3d752420b32e78a56796": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d752420b32e78a5679a"
+              ],
+              "correctOptionTexts": [
+                "Agent tin bản bàn giao, làm việc kế tiếp"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d752420b32e78a56796",
+              "questionText": "Bản bàn giao ghi \"Đổi giờ: đã xong\", nhưng thật ra mới có giao diện. Hội thoại mới được giao làm tiếp việc còn lại. Điều gì đã xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:56.420Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d536c2d761576a1b5f0b": {
+      "lessonId": "6b10d536c2d761576a1b5f0b",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 05: Context engineering",
+      "lessonName": "Lesson 04 - Tài liệu và MCP",
+      "updatedAt": "2026-12-14T13:31:58.609Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3d372420b32e78a5312e": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d372420b32e78a53132"
+              ],
+              "correctOptionTexts": [
+                "Một máy chủ MCP của Stitch được nối với agent"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d372420b32e78a5312e",
+              "questionText": "Mockup nằm trên Stitch, ứng dụng đang code trong Antigravity. Cái gì giúp agent tự xem và tải được mockup?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:58.609Z"
+            },
+            "6b1b3d372420b32e78a53133": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d372420b32e78a53134"
+              ],
+              "correctOptionTexts": [
+                "Tệp cấu hình MCP trong thư mục người dùng"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d372420b32e78a53133",
+              "questionText": "Khóa API của Stitch nên đặt ở đâu khi nối với Antigravity?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:58.609Z"
+            },
+            "6b1b3d372420b32e78a53138": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d372420b32e78a5313b"
+              ],
+              "correctOptionTexts": [
+                "Agent dựng theo bản một đã bỏ"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d372420b32e78a53138",
+              "questionText": "Dự án Stitch có bản một đã bỏ và bản hai đã chốt. Lời giao chỉ ghi \"dựng theo mockup trong dự án Stitch\". Trong lần chạy thử, chuyện gì đã xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:58.609Z"
+            },
+            "6b1b3d372420b32e78a5313d": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d372420b32e78a5313f"
+              ],
+              "correctOptionTexts": [
+                "Theo quy ước chung đã ghi trong AGENTS.md"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d372420b32e78a5313d",
+              "questionText": "Mockup khác file quy ước ở chỗ nút đặt phòng có màu khác. Lời giao đúng nên ghi gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:58.609Z"
+            },
+            "6b1b3d372420b32e78a53142": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d372420b32e78a53145"
+              ],
+              "correctOptionTexts": [
+                "Dữ liệu giả bị chép luôn vào trong code"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d372420b32e78a53142",
+              "questionText": "Mockup có tên người dùng giả và ảnh minh họa. Lời giao chỉ ghi \"dựng màn theo docs/design\". Kết quả nào dễ xảy ra nhất?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:58.609Z"
+            }
+          },
+          "quizId": "6b1b3d372420b32e78a53147"
+        },
+        "read": {
+          "questions": {
+            "6b1b3d362420b32e78a530df": {
+              "answer": "Cả nhóm dùng chung một bản đã chốt, đồng đội không cần khóa Stitch. Mockup trên Stitch đổi thì bản trong dự án không tự đổi, lịch sử commit cho biết đổi khi nào. Đạt khi nêu được ít nhất hai lý do.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d362420b32e78a530df",
+              "questionText": "Đã nối được Stitch rồi, vì sao vẫn nên lưu mockup vào docs/design thay vì để agent lấy mỗi lần cần?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:58.236Z"
+            },
+            "6b1b3d362420b32e78a530e1": {
+              "answer": "Xem các bước agent đã chạy: gọi công cụ nào, tải tệp nào; so mã màn. Xem danh sách tệp thay đổi, tìm API hoặc nút không ai yêu cầu, ví dụ xóa phòng. Đạt khi nêu được cách kiểm bản và cách kiểm phần làm thừa.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d362420b32e78a530e1",
+              "questionText": "Bạn giao \"dựng theo mockup\" và kết quả nhìn rất ổn. Bạn kiểm gì để biết agent đã dùng đúng bản và không làm thừa?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:58.236Z"
+            },
+            "6b1b3d362420b32e78a530e3": {
+              "answer": "Nêu màn và tài liệu, phần được dựng, nguồn dữ liệu, không thêm tính năng khác. Yêu cầu liệt kê phần trong mockup mà không dựng. Đạt khi lời giao có phạm vi rõ và đòi danh sách phần bỏ qua.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3d362420b32e78a530e3",
+              "questionText": "Mockup có ảnh đại diện, tên người dùng và mục menu \"Tổng quan\" mà ứng dụng chưa có. Viết một lời giao để agent không dựng những thứ này.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:58.236Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b3d7a2420b32e78a56b13": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d7a2420b32e78a56b15"
+              ],
+              "correctOptionTexts": [
+                "Không được dựng và được liệt kê ra"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d7a2420b32e78a56b13",
+              "questionText": "Lời giao ghi \"chỉ dựng danh sách phòng và nút đặt phòng\". Mockup còn có số lịch hôm nay trên mỗi thẻ. Trong lần chạy thử, phần này ra sao?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.982Z"
+            },
+            "6b1b3d7a2420b32e78a56b18": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d7a2420b32e78a56b1b"
+              ],
+              "correctOptionTexts": [
+                "Dựng theo bản một đã bỏ"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d7a2420b32e78a56b18",
+              "questionText": "Dự án Stitch có hai bản, bản một đã bỏ. Lời giao chỉ ghi \"dựng theo mockup trong dự án Stitch\". Agent đã làm gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.982Z"
+            },
+            "6b1b3d7a2420b32e78a56b1d": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3d7a2420b32e78a56b21"
+              ],
+              "correctOptionTexts": [
+                "Được chép thẳng vào code như dữ liệu thật"
+              ],
+              "passed": true,
+              "questionId": "6b1b3d7a2420b32e78a56b1d",
+              "questionText": "Mockup có tên người dùng giả ở góc trang. Lời giao chỉ ghi \"dựng màn theo docs/design\". Tên đó đi đâu?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:57.982Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d537c2d761576a1b603c": {
+      "lessonId": "6b10d537c2d761576a1b603c",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 07: Spec-driven development",
+      "lessonName": "Lesson 01 - Vì sao spec trước",
+      "updatedAt": "2026-12-14T13:31:59.738Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3dbd2420b32e78a5a7ed": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbd2420b32e78a5a7ef"
+              ],
+              "correctOptionTexts": [
+                "Trùng một tuần thì có đặt các tuần còn lại không"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a7ed",
+              "questionText": "Câu nào dưới đây là quyết định nghiệp vụ của tính năng đặt lịch lặp?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.738Z"
+            },
+            "6b1b3dbd2420b32e78a5a7f2": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbd2420b32e78a5a7f5"
+              ],
+              "correctOptionTexts": [
+                "Tự chọn một phương án hợp lý rồi cứ thế làm tiếp"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a7f2",
+              "questionText": "Câu giao việc không nói cách xử lý trùng lịch. Agent thường làm gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.738Z"
+            },
+            "6b1b3dbd2420b32e78a5a7f7": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbd2420b32e78a5a7fb"
+              ],
+              "correctOptionTexts": [
+                "Mất trạng thái của cả buổi không định hủy"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a7f7",
+              "questionText": "Bản giao một câu cho hủy cả chuỗi, kể cả buổi đã qua. Hậu quả nào dễ xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.738Z"
+            },
+            "6b1b3dbd2420b32e78a5a7fc": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbd2420b32e78a5a7fd"
+              ],
+              "correctOptionTexts": [
+                "Cho phép hủy lịch của người khác"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a7fc",
+              "questionText": "Việc nào cần spec nhất?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.738Z"
+            },
+            "6b1b3dbd2420b32e78a5a801": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbd2420b32e78a5a803"
+              ],
+              "correctOptionTexts": [
+                "Tình huống Nam chưa nghĩ tới vẫn bị agent đoán"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a801",
+              "questionText": "Nam viết một câu giao việc dài, liệt kê mọi điều mình nghĩ ra. Rủi ro còn lại?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.738Z"
+            }
+          },
+          "quizId": "6b1b3dbd2420b32e78a5a806"
+        },
+        "read": {
+          "questions": {
+            "6b1b3dbd2420b32e78a5a7e4": {
+              "answer": "Agent đã tự đặt các quy tắc nghiệp vụ không ai chốt. Chúng chỉ lộ ra khi thử tình huống trùng và hủy. Đạt khi nêu được ít nhất một quy tắc tự đặt.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a7e4",
+              "questionText": "Bản giao một câu build được và bấm được. Vì sao Nam vẫn chưa nên nhận?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:59.458Z"
+            },
+            "6b1b3dbd2420b32e78a5a7e6": {
+              "answer": "AGENTS.md ghi điều đúng cho mọi việc. Trùng tuần là quyết định riêng của tính năng này, thuộc về spec. Đạt khi phân biệt được quy ước chung và quyết định riêng.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a7e6",
+              "questionText": "AGENTS.md ghi hủy không xóa dòng. Vì sao nó không trả lời được câu trùng một tuần?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:59.458Z"
+            },
+            "6b1b3dbd2420b32e78a5a7e8": {
+              "answer": "Việc chỉ có một cách làm đúng, sai thì sửa nhanh. Ví dụ đổi chữ, sửa lỗi đã biết cách đúng. Đạt khi lý do dựa trên số cách làm và cái giá khi sai.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbd2420b32e78a5a7e8",
+              "questionText": "Nêu một việc trong dự án của bạn không cần spec và giải thích.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:31:59.458Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b42ce2420b32e78b06cbc": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42ce2420b32e78b06cbe"
+              ],
+              "correctOptionTexts": [
+                "Không đặt được tuần nào trong chuỗi"
+              ],
+              "passed": true,
+              "questionId": "6b1b42ce2420b32e78b06cbc",
+              "questionText": "Nam đặt chuỗi 4 tuần, một tuần đã có người đặt. Bản giao một câu xử lý thế nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.221Z"
+            },
+            "6b1b42ce2420b32e78b06cc1": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42ce2420b32e78b06cc5"
+              ],
+              "correctOptionTexts": [
+                "Không cần, vì không còn gì để đoán"
+              ],
+              "passed": true,
+              "questionId": "6b1b42ce2420b32e78b06cc1",
+              "questionText": "Đổi giờ mở cửa hiển thị trên trang từ 8:00 sang 7:30. Có cần viết spec không?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.221Z"
+            },
+            "6b1b42ce2420b32e78b06cc6": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42ce2420b32e78b06cc7"
+              ],
+              "correctOptionTexts": [
+                "Liệt kê ngày trùng, cho người đặt chọn"
+              ],
+              "passed": true,
+              "questionId": "6b1b42ce2420b32e78b06cc6",
+              "questionText": "Sau khi làm theo spec, đặt chuỗi bị trùng một tuần thì web làm gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:31:59.221Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d538c2d761576a1b633a": {
+      "lessonId": "6b10d538c2d761576a1b633a",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 07: Spec-driven development",
+      "lessonName": "Lesson 02 - Brainstorm",
+      "updatedAt": "2026-12-14T13:32:00.926Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3dbe2420b32e78a5a8de": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbe2420b32e78a5a8e1"
+              ],
+              "correctOptionTexts": [
+                "Chưa viết code"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8de",
+              "questionText": "Ý nào trong câu mẫu giữ agent không sửa file khi đang hỏi?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.926Z"
+            },
+            "6b1b3dbe2420b32e78a5a8e3": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbe2420b32e78a5a8e7"
+              ],
+              "correctOptionTexts": [
+                "Trả lời kỹ được, câu sau dựa trên câu trước"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8e3",
+              "questionText": "Vì sao nên yêu cầu hỏi từng câu một?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.926Z"
+            },
+            "6b1b3dbe2420b32e78a5a8e8": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbe2420b32e78a5a8e9"
+              ],
+              "correctOptionTexts": [
+                "Chọn cách để người đặt tự quyết và nói rõ lý do"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8e8",
+              "questionText": "Agent khuyên từ chối cả chuỗi khi trùng. Nhóm hay đặt cả tháng. Nên làm gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.926Z"
+            },
+            "6b1b3dbe2420b32e78a5a8ed": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbe2420b32e78a5a8ef"
+              ],
+              "correctOptionTexts": [
+                "Nên đặt tên hàm tính ngày là gì"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8ed",
+              "questionText": "Câu hỏi nào KHÔNG thuộc bước brainstorm?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.926Z"
+            },
+            "6b1b3dbe2420b32e78a5a8f2": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbe2420b32e78a5a8f5"
+              ],
+              "correctOptionTexts": [
+                "Tính năng phình ra, nhiều thứ không dùng"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8f2",
+              "questionText": "Nam luôn chọn phương án đầy đủ nhất. Kết quả dễ gặp?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.926Z"
+            }
+          },
+          "quizId": "6b1b3dbe2420b32e78a5a8f7"
+        },
+        "read": {
+          "questions": {
+            "6b1b3dbe2420b32e78a5a8d7": {
+              "answer": "Chưa viết code; hỏi từng câu một. Mỗi câu kèm phương án và lời khuyên; chờ trả lời. Đạt khi đủ bốn ý.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8d7",
+              "questionText": "Viết một câu mở đầu brainstorm cho tính năng của bạn, đủ bốn ý.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:00.636Z"
+            },
+            "6b1b3dbe2420b32e78a5a8d9": {
+              "answer": "Câu trùng lịch: chọn liệt kê ngày trùng rồi cho người đặt quyết. Nhóm đặt cả tháng, mất một tuần vẫn muốn giữ tuần khác. Đạt khi nêu được lựa chọn và lý do.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8d9",
+              "questionText": "Nam chọn khác lời khuyên ở câu nào, vì sao?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:00.636Z"
+            },
+            "6b1b3dbe2420b32e78a5a8db": {
+              "answer": "Câu trả lời mới chỉ nằm trong hội thoại. Cần ghi thành spec trong dự án. Đạt khi nhắc tới việc ghi ra tệp.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbe2420b32e78a5a8db",
+              "questionText": "Hỏi đáp xong, vì sao vẫn chưa nên đóng hội thoại?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:00.636Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b42d22420b32e78b073c9": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42d22420b32e78b073cc"
+              ],
+              "correctOptionTexts": [
+                "Báo các ngày bị trùng và để người đặt chọn"
+              ],
+              "passed": true,
+              "questionId": "6b1b42d22420b32e78b073c9",
+              "questionText": "Agent khuyên chặn toàn bộ chuỗi khi trùng một vài tuần. Nam chốt thế nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.387Z"
+            },
+            "6b1b42d22420b32e78b073ce": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42d22420b32e78b073cf"
+              ],
+              "correctOptionTexts": [
+                "Từ buổi đang chọn trở về sau"
+              ],
+              "passed": true,
+              "questionId": "6b1b42d22420b32e78b073ce",
+              "questionText": "Ở câu cuối, \"các buổi còn lại\" khi hủy được Nam chốt gồm những buổi nào?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.387Z"
+            },
+            "6b1b42d22420b32e78b073d3": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42d22420b32e78b073d7"
+              ],
+              "correctOptionTexts": [
+                "Tính năng phình ra, thêm chỗ hỏng và chỗ phải kiểm"
+              ],
+              "passed": true,
+              "questionId": "6b1b42d22420b32e78b073d3",
+              "questionText": "Nếu Nam chọn thêm chọn nhiều thứ, ngày kết thúc và sửa hàng loạt, hệ quả là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:00.387Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d538c2d761576a1b63b3": {
+      "lessonId": "6b10d538c2d761576a1b63b3",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 07: Spec-driven development",
+      "lessonName": "Lesson 03 - Viết spec",
+      "updatedAt": "2026-12-14T13:32:02.056Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3dbf2420b32e78a5a957": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbf2420b32e78a5a95b"
+              ],
+              "correctOptionTexts": [
+                "Không làm"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a957",
+              "questionText": "Phần nào của spec ngăn agent thêm thứ không ai cần?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.056Z"
+            },
+            "6b1b3dbf2420b32e78a5a95c": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbf2420b32e78a5a95d"
+              ],
+              "correctOptionTexts": [
+                "Đã có lịch 21/12, đặt 3 tuần từ 14/12 thì liệt kê 21/12"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a95c",
+              "questionText": "Tiêu chí nghiệm thu nào kiểm được?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.056Z"
+            },
+            "6b1b3dbf2420b32e78a5a961": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbf2420b32e78a5a963"
+              ],
+              "correctOptionTexts": [
+                "Người làm sẽ tự chọn một trong hai cách đó"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a961",
+              "questionText": "Spec viết: gắn mã chuỗi hoặc hiển thị bình thường. Chuyện gì xảy ra?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.056Z"
+            },
+            "6b1b3dbf2420b32e78a5a966": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbf2420b32e78a5a969"
+              ],
+              "correctOptionTexts": [
+                "Tên cột dùng trong bảng cơ sở dữ liệu"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a966",
+              "questionText": "Nội dung nào nên để ở plan, không để ở spec?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.056Z"
+            },
+            "6b1b3dbf2420b32e78a5a96b": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dbf2420b32e78a5a96f"
+              ],
+              "correctOptionTexts": [
+                "Cách xử lý khi trùng bị sai mà không ai thử"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a96b",
+              "questionText": "Spec chỉ có tiêu chí đặt chuỗi không trùng. Điều gì dễ lọt?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.056Z"
+            }
+          },
+          "quizId": "6b1b3dbf2420b32e78a5a970"
+        },
+        "read": {
+          "questions": {
+            "6b1b3dbf2420b32e78a5a950": {
+              "answer": "Cho trước chuỗi 3 tuần. Chọn tuần 2, bấm Hủy các buổi còn lại. Tuần 1 còn Đã đặt, tuần 2 và 3 Đã hủy.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a950",
+              "questionText": "Viết một tiêu chí nghiệm thu cho quy tắc hủy các buổi còn lại.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:01.801Z"
+            },
+            "6b1b3dbf2420b32e78a5a952": {
+              "answer": "Điều đã chốt bị đổi. Điều agent tự thêm. Câu nói hai đường.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a952",
+              "questionText": "Duyệt spec, bạn tìm ba loại chỗ hở nào?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:01.801Z"
+            },
+            "6b1b3dbf2420b32e78a5a954": {
+              "answer": "Chặn agent mở rộng phạm vi. Người đọc biết giới hạn của tính năng. Đạt khi nêu được việc ngăn thêm tính năng thừa.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dbf2420b32e78a5a954",
+              "questionText": "Vì sao cần phần Không làm?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:01.801Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b42d62420b32e78b0771e": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42d62420b32e78b07720"
+              ],
+              "correctOptionTexts": [
+                "Chưa chắc, phải đọc để tìm chỗ hở"
+              ],
+              "passed": true,
+              "questionId": "6b1b42d62420b32e78b0771e",
+              "questionText": "Một bản spec đủ năm mục, viết gọn gàng. Đã duyệt được chưa?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:01.526Z"
+            },
+            "6b1b42d62420b32e78b07723": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42d62420b32e78b07726"
+              ],
+              "correctOptionTexts": [
+                "Quyết định còn bỏ ngỏ, người làm chọn thay"
+              ],
+              "passed": true,
+              "questionId": "6b1b42d62420b32e78b07723",
+              "questionText": "Trường hợp biên 7 viết \"gắn mã chuỗi ... hoặc hiển thị bình thường\". Vấn đề là gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:01.526Z"
+            },
+            "6b1b42d62420b32e78b07728": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42d62420b32e78b07729"
+              ],
+              "correctOptionTexts": [
+                "Không, bản đó vẫn đạt hết tiêu chí"
+              ],
+              "passed": true,
+              "questionId": "6b1b42d62420b32e78b07728",
+              "questionText": "Tiêu chí chỉ có chuỗi không trùng. Bản làm từ chối cả chuỗi khi trùng một tuần có bị phát hiện?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:01.526Z"
+            }
+          }
+        }
+      }
+    },
+    "6b10d539c2d761576a1b641b": {
+      "lessonId": "6b10d539c2d761576a1b641b",
+      "courseId": "6b10c325c2d761576a08b298",
+      "sessionLabel": "Session 07: Spec-driven development",
+      "lessonName": "Lesson 04 - Lập plan",
+      "updatedAt": "2026-12-14T13:32:03.292Z",
+      "stages": {
+        "quiz": {
+          "questions": {
+            "6b1b3dc12420b32e78a5aa59": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dc12420b32e78a5aa5a"
+              ],
+              "correctOptionTexts": [
+                "File sẽ sửa, kết quả mong đợi, cách kiểm"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa59",
+              "questionText": "Mỗi task trong plan cần ghi gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:03.292Z"
+            },
+            "6b1b3dc12420b32e78a5aa5e": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dc12420b32e78a5aa60"
+              ],
+              "correctOptionTexts": [
+                "Task sau dựa trên task trước đã kiểm"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa5e",
+              "questionText": "Plan của agent làm cơ sở dữ liệu trước màn hình vì sao?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:03.292Z"
+            },
+            "6b1b3dc12420b32e78a5aa63": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dc12420b32e78a5aa66"
+              ],
+              "correctOptionTexts": [
+                "Tự bấm thử các tiêu chí rồi mới commit"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa63",
+              "questionText": "Báo cáo ghi: đạt về code và build, chưa kiểm trên Chrome. Nên làm gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:03.292Z"
+            },
+            "6b1b3dc12420b32e78a5aa68": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dc12420b32e78a5aa6c"
+              ],
+              "correctOptionTexts": [
+                "API tạo chuỗi, kiểm trùng; thử năm trường hợp"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa68",
+              "questionText": "Task nào được chia tốt hơn?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:03.292Z"
+            },
+            "6b1b3dc12420b32e78a5aa6d": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b3dc12420b32e78a5aa6e"
+              ],
+              "correctOptionTexts": [
+                "Cập nhật plan và tiêu chí trước khi làm tiếp"
+              ],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa6d",
+              "questionText": "Spec đổi số tuần tối đa thành 8 sau khi đã có plan. Điều gì đúng?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:03.292Z"
+            }
+          },
+          "quizId": "6b1b3dc12420b32e78a5aa72"
+        },
+        "read": {
+          "questions": {
+            "6b1b3dc12420b32e78a5aa4f": {
+              "answer": "Mỗi hành vi trong spec có task không? Có task nào ngoài spec không? Task nào quá to? Cách kiểm có thật là kiểm được không?",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa4f",
+              "questionText": "Nêu bốn câu hỏi khi duyệt plan.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:03.036Z"
+            },
+            "6b1b3dc12420b32e78a5aa51": {
+              "answer": "Build chỉ cho biết code đóng gói được. Hành vi phải được bấm thử theo tiêu chí. Đạt khi phân biệt build và kiểm hành vi.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa51",
+              "questionText": "Vì sao 'build thành công' chưa đủ?",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:03.036Z"
+            },
+            "6b1b3dc12420b32e78a5aa53": {
+              "answer": "File: màn Lịch của tôi và CSS. Kết quả: thẻ thuộc chuỗi có nhãn. Cách kiểm: đặt chuỗi 2 tuần, mở Lịch của tôi thấy hai thẻ có nhãn.",
+              "correctOptionIds": [],
+              "correctOptionTexts": [],
+              "passed": true,
+              "questionId": "6b1b3dc12420b32e78a5aa53",
+              "questionText": "Chia việc 'thêm nhãn Lặp hằng tuần' thành một task đủ ba mục.",
+              "score": 100,
+              "type": "TEXT",
+              "updatedAt": "2026-12-14T13:32:03.036Z"
+            }
+          }
+        },
+        "video": {
+          "questions": {
+            "6b1b42db2420b32e78b07d25": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42db2420b32e78b07d29"
+              ],
+              "correctOptionTexts": [
+                "Không, phải tạo lịch trùng để thử"
+              ],
+              "passed": true,
+              "questionId": "6b1b42db2420b32e78b07d25",
+              "questionText": "Một task ghi cách kiểm là \"chạy build\". Build xong có chứng minh trùng lịch xử lý đúng không?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.759Z"
+            },
+            "6b1b42db2420b32e78b07d2a": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42db2420b32e78b07d2c"
+              ],
+              "correctOptionTexts": [
+                "Thấy chỗ nào mới đạt nhờ build, chưa bấm thử"
+              ],
+              "passed": true,
+              "questionId": "6b1b42db2420b32e78b07d2a",
+              "questionText": "Lời giao yêu cầu báo task nào đạt kèm cách đã kiểm. Câu này giúp Nam điều gì?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.759Z"
+            },
+            "6b1b42db2420b32e78b07d2f": {
+              "answer": "",
+              "correctOptionIds": [
+                "6b1b42db2420b32e78b07d30"
+              ],
+              "correctOptionTexts": [
+                "Cả hai buổi của chuỗi thành Đã hủy"
+              ],
+              "passed": true,
+              "questionId": "6b1b42db2420b32e78b07d2f",
+              "questionText": "Chuỗi gồm 07/12 và 21/12. Từ buổi đầu, chọn \"Hủy các buổi còn lại\" thì sao?",
+              "score": null,
+              "type": "SINGLE_CHOICE",
+              "updatedAt": "2026-12-14T13:32:02.759Z"
+            }
+          }
+        }
+      }
+    }
+  }
+}

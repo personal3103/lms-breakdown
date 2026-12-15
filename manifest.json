@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LMS Breakdown",
-  "version": "2.0.1",
+  "version": "4.0.0",
   "description": "Tự động hoàn thành Video, Bài đọc và Trắc nghiệm LMS qua 9Router AI với CORS proxy và bảng điều khiển ghim mọi trang.",
   "icons": {
     "16": "assets/icons/icon16.png",
@@ -20,7 +20,9 @@
   "permissions": [
     "storage",
     "tabs",
-    "scripting"
+    "scripting",
+    "downloads",
+    "unlimitedStorage"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -49,6 +51,7 @@
         "src/content/lms-video.js",
         "src/content/lms-reading.js",
         "src/content/lms-quiz.js",
+        "src/content/lms-scanner.js",
         "src/content/auto-runner.js"
       ],
       "run_at": "document_idle"

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tài liệu LMS Breakdown v4.0.0</title>
+    <link rel="stylesheet" href="docs.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <div class="hero-top">
+          <span class="badge">LMS Breakdown v4.0.0</span>
+          <span class="badge muted">Manifest V3 · rikkei.edu.vn</span>
+        </div>
+        <h1>Tài liệu Logic &amp; Chức năng Từng Nút</h1>
+        <p class="lead">
+          Tổng hợp toàn bộ kiến trúc xử lý 3 chặng học tập, cơ chế chống khóa tua video, chiến lược làm giàu ngữ cảnh &amp; loại trừ đáp án Quiz, chế độ Quét đáp án nhanh cho bài đã xong, và quản lý Log Bin.
+        </p>
+      </header>
+
+      <nav class="toc" aria-label="Mục lục nhanh">
+        <a href="#arch">1. Kiến trúc tổng thể</a>
+        <a href="#stages">2. Logic 3 chặng học tập</a>
+        <a href="#quiz-strategy">3. Chiến lược giải Quiz &amp; Loại trừ</a>
+        <a href="#scanner">4. Quét đáp án &amp; Kho đáp án</a>
+        <a href="#buttons">5. Chức năng từng nút &amp; công tắc</a>
+        <a href="#bin">6. Quản lý Log Bin</a>
+      </nav>
+
+      <section id="arch" class="card">
+        <h2>1. Kiến trúc tổng thể (v4.0.0)</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>MAIN World (<code>page-bridge.js</code>)</h3>
+            <ul>
+              <li>Chặn tua giật lùi trên cả HTML5 <code>&lt;video&gt;</code> và YouTube <code>YT.Player</code> (kể cả khi <code>www-widgetapi.js</code> gắn động <code>seekTo</code> sau khi khởi tạo).</li>
+              <li>Đồng bộ trực tiếp mốc thời gian tua vào biến <code>setMaxAllowedTime</code> trong React Fiber của trang web để giữ nguyên vị trí sau khi tắt công tắc tua.</li>
+              <li>Bắt toàn bộ request/response tới <code>/v1/student/</code> gửi sang logger (không ghi token/cookie).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>Content Scripts &amp; Background Worker</h3>
+            <ul>
+              <li><strong><code>auto-runner.js</code></strong>: Vòng lặp phát hiện chặng đang mở và điều phối chạy tự động.</li>
+              <li><strong><code>lms-video.js</code> / <code>lms-reading.js</code> / <code>lms-quiz.js</code></strong>: Thực thi logic từng chặng và tra cứu Kho đáp án trước khi gọi AI.</li>
+              <li><strong><code>lms-scanner.js</code></strong>: Quét nhanh các bài đã hoàn thành trong khóa học để lưu đáp án sạch vào kho.</li>
+              <li><strong><code>background.js</code></strong>: Proxy gọi 9Router (tránh lỗi CORS), lưu Kho đáp án 2 lớp và quản lý Log Bin.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="stages" class="card">
+        <h2>2. Logic xử lý 3 chặng học tập</h2>
+        <div class="stack">
+          <div class="subcard">
+            <h3>Chặng 1: Video (<code>lms-video.js</code> — 0 token AI)</h3>
+            <ol>
+              <li>Gọi <code>POST /open</code> nếu bài chưa có tiến độ, sau đó tra Kho đáp án để ưu tiên chọn ngay đáp án đúng ở lượt đầu.</li>
+              <li>Nếu chưa có trong kho, gom các câu hỏi chưa đúng vào batch gửi thẳng tới <code>POST /video</code> kèm <code>watchPercent: 100</code> (tự xử lý <code>429 Too Many Requests</code>).</li>
+              <li>Lưu toàn bộ đáp án đúng vào Kho đáp án, sau đó chờ đồng hồ tối thiểu phía server xác nhận <code>video.done === true</code> (poll mỗi 5–10s) rồi tự động chuyển chặng hoặc reload 1 lần để mở chặng Bài đọc (không cần bấm Ctrl + F5).</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <h3>Chặng 2: Bài đọc (<code>lms-reading.js</code>)</h3>
+            <ol>
+              <li>Mở khóa khung câu hỏi bằng cách ghi cờ <code>localStorage</code> và cuộn <code>iframe</code> / vùng đọc vượt mốc 90%.</li>
+              <li>Trích xuất nội dung bài đọc từ 4 nguồn fallback, tra Kho đáp án trước: câu nào đã có đáp án đạt (&ge; 70/100) sẽ <strong>điền thẳng và nộp với 0 AI</strong>.</li>
+              <li>Các câu chưa có trong kho được gom vào 1 request 9Router kèm nhận xét chấm điểm cũ (nếu làm lại), điền vào Tiptap (<code>.ProseMirror</code>), bấm nộp bài và lưu lại đáp án đạt vào kho.</li>
+            </ol>
+          </div>
+          <div class="subcard">
+            <h3>Chặng 3: Trắc nghiệm Quiz (<code>lms-quiz.js</code>)</h3>
+            <ol>
+              <li>Tải đề gốc từ <code>GET /v1/student/quizzes/&lt;quizId&gt;</code>. Ở lượt 1, tra Kho đáp án theo ID và theo nội dung câu hỏi + chữ của phương án (chống xáo trộn A/B/C/D).</li>
+              <li>Nếu còn câu chưa có trong kho, làm giàu ngữ cảnh từ bài đọc + <code>reading.questions</code> + <code>video.questions</code> rồi gọi 9Router kèm mức độ tự tin (<code>confidence</code> 0–100%).</li>
+              <li>Khớp trực tiếp nội dung text đáp án để click chính xác trên giao diện, tích hợp cơ chế bảo vệ chống khóa 30 phút (hiện modal cảnh báo sau 2 lần sai hoặc khi còn 1 lượt cuối).</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz-strategy" class="card">
+        <h2>3. Chiến lược làm giàu ngữ cảnh &amp; Loại trừ đáp án Quiz</h2>
+        <p>Vì API nộp Quiz của LMS chỉ trả về tổng số câu đúng (<code>correctCount / totalCount</code>) chứ không trả từng câu đúng/sai riêng lẻ, phiên bản 4.0 áp dụng 2 phương pháp kết hợp:</p>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Làm giàu ngữ cảnh (Lượt 1)</h3>
+            <ul>
+              <li><strong>Nguồn 1 (<code>lesson.reading.questions</code>)</strong>: Trích câu hỏi tự luận và gợi ý/tiêu chí chấm chính thức (<code>options[0].content</code>).</li>
+              <li><strong>Nguồn 2 (<code>lesson.video.questions</code>)</strong>: Trích các câu hỏi video kèm phương án đã xác nhận đúng (<code>isCorrect === true</code>).</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3>Loại trừ tổ hợp theo <code>correctCount</code></h3>
+            <ul>
+              <li><strong>Case A (<code>correctCount === 0</code>)</strong>: Đưa toàn bộ phương án vừa chọn vào blacklist cứng (<code>[EXCLUDED]</code>).</li>
+              <li><strong>Case B (<code>correctCount === totalCount - 1</code>, vd 4/5)</strong>: Khóa 4 câu có <code>confidence</code> cao nhất, chỉ đổi câu có độ tự tin thấp nhất. Nếu điểm tụt xuống 3/5 → đáp án cũ của câu đó là đúng (khóa lại và đổi câu tiếp theo); nếu điểm giữ nguyên 4/5 → khóa 4 câu còn lại và thử đáp án thứ 3 cho đúng câu sai đó.</li>
+              <li><strong>Case C (<code>1 &le; correctCount &le; totalCount - 2</code>)</strong>: Bơm toàn bộ <code>attemptHistory</code> vào prompt đối chiếu lại và ép ràng buộc số câu cần giữ/đổi.</li>
+              <li><strong>Chống trùng lặp</strong>: Kiểm tra chữ ký tổ hợp trước khi gửi để không bao giờ nộp lại một bộ đáp án đã từng nộp.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="scanner" class="card">
+        <h2>4. Quét đáp án nhanh &amp; Kho đáp án 2 lớp</h2>
+        <div class="subcard">
+          <ul>
+            <li><strong>Nút Quét đáp án</strong>: Chạy trực tiếp qua API (không reload trang) qua các bài đã mở/hoàn thành trong khóa học:
+              <ul>
+                <li><strong>Video</strong>: Gom đáp án đúng từ lịch sử hoặc thử batch nhanh để lấy đủ ID + nội dung phương án đúng.</li>
+                <li><strong>Bài đọc</strong>: Lấy trực tiếp đáp án chuẩn từ <code>options[0].content</code> (gợi ý đáp án của web, tự lọc phần <em>Tiêu chí chấm</em>) hoặc bài làm đã đạt &ge; 70 điểm.</li>
+                <li><strong>Quiz</strong>: Nếu bài đã hoàn thành (<code>done: true</code>, không bị khóa lượt khi thử lại), lấy từ <code>latestAnswers</code> hoặc dùng thuật toán <strong>thử từng câu so với mốc điểm gốc (Delta Probe)</strong> để tìm chính xác 100% đáp án mà không tốn token AI.</li>
+              </ul>
+            </li>
+            <li><strong>Kho đáp án 2 lớp</strong>: Dữ liệu học được lưu vào <code>chrome.storage.local</code> và gộp cùng file <code>src/data/answers.json</code> đóng gói trong dự án. Bấm <strong>Tải Answers</strong> để tải file <code>answers.json</code> về và chép đè vào <code>src/data/answers.json</code> nhằm đóng gói cố định vào mã nguồn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="buttons" class="card">
+        <h2>5. Chức năng từng công tắc &amp; từng nút</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Thành phần / Nút</th>
+              <th>Vị trí</th>
+              <th>Chức năng chi tiết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tự động chạy LMS</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Bật hoặc tạm dừng vòng lặp tự động hoàn thành 3 chặng Video → Bài đọc → Quiz → Chuyển bài.</td>
+            </tr>
+            <tr>
+              <td><strong>Bật CORS tự động</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Định tuyến mọi lệnh gọi 9Router AI qua Background Service Worker để tránh lỗi CORS trên trình duyệt.</td>
+            </tr>
+            <tr>
+              <td><strong>Ghim UI trên trang LMS</strong></td>
+              <td>Popup / Icon ghim</td>
+              <td>Hiển thị cố định bảng điều khiển nổi ngay trên trang <code>rikkei.edu.vn</code> (có thể kéo thả vị trí).</td>
+            </tr>
+            <tr>
+              <td><strong>Mở khóa tua Video</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Chặn web giật lùi khi tua video HTML5/YouTube và đồng bộ mốc tua vào React <code>setMaxAllowedTime</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Ghi log debug (Bin)</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Ghi toàn bộ request API <code>/v1/student/</code> và sự kiện vào Bin nội bộ (không tự tải ra ổ đĩa khi đang chạy).</td>
+            </tr>
+            <tr>
+              <td><strong>Sync</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Tải danh sách combo/model đang hoạt động từ endpoint <code>/v1/models</code> của 9Router.</td>
+            </tr>
+            <tr>
+              <td><strong>Chạy lại ngay</strong></td>
+              <td>Bảng ghim</td>
+              <td>Xóa trạng thái tạm dừng do lỗi và kích hoạt chạy lại ngay trên tab bài học hiện tại.</td>
+            </tr>
+            <tr>
+              <td><strong>Quét đáp án / Dừng quét</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Quét nhanh toàn bộ các bài đã mở trong khóa học để trích xuất đáp án Video, Bài đọc (gợi ý đáp án) và Quiz vào Kho đáp án.</td>
+            </tr>
+            <tr>
+              <td><strong>Tải Answers</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Xuất toàn bộ Kho đáp án đã gộp (dự án + mới học) ra file <code>answers.json</code> để lưu vào <code>src/data/answers.json</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Tải Log Bin</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Tải hàng loạt toàn bộ log JSON đang có trong Bin ra thư mục <code>Downloads/bin/</code> theo tên Buổi + Lesson.</td>
+            </tr>
+            <tr>
+              <td><strong>Xóa Bin</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Mở modal chọn từng Buổi + Lesson (hoặc Chọn tất cả) để xóa bớt dữ liệu log trong Bin.</td>
+            </tr>
+            <tr>
+              <td><strong>Xem Doc</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Mở trang tài liệu hướng dẫn toàn bộ logic và chức năng từng nút của phiên bản 4.0.0.</td>
+            </tr>
+            <tr>
+              <td><strong>-10s / +15s / +60s / Cuối 98% / 1x–2.5x</strong></td>
+              <td>LMS Inspector (chặng Video)</td>
+              <td>Thanh tua nhanh và đổi tốc độ phát trực tiếp cho video đang mở khi bật <em>Mở khóa tua Video</em>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="bin" class="card">
+        <h2>6. Quy trình dùng Log Bin &amp; Học đáp án</h2>
+        <ol class="steps">
+          <li>Bật <strong>Quét đáp án</strong> ở một bài bất kỳ trong khóa học để extension tự động đi qua các bài đã hoàn thành và lưu toàn bộ đáp án vào Kho đáp án.</li>
+          <li>Bấm <strong>Tải Answers</strong>, lấy file <code>answers.json</code> vừa tải về chép đè vào <code>src/data/answers.json</code> trong thư mục extension rồi Reload extension.</li>
+          <li>Về sau khi học lại từ đầu hoặc sang tài khoản khác, extension sẽ đối chiếu Kho đáp án trước: khớp câu nào là điền/tick ngay câu đó mà không tốn token AI.</li>
+          <li>Khi cần debug một buổi học cụ thể, bấm <strong>Tải Log Bin</strong> để lấy tất cả file log JSON cùng lúc, hoặc bấm <strong>Xóa Bin</strong> để dọn theo từng buổi/bài.</li>
+        </ol>
+      </section>
+    </div>
+  </body>
+</html>

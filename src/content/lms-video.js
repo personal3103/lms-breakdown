@@ -55,6 +55,28 @@
     throw new Error("429 Too Many Requests from server.");
   }
 
+  function buildVideoAnswerItems(rawQuestions, correctMap) {
+    const items = [];
+    for (const q of rawQuestions) {
+      const qid = q._id || q.id;
+      const corrVal = correctMap[qid];
+      if (!Array.isArray(corrVal) || corrVal.length === 0) continue;
+      const texts = corrVal
+        .map((oid) => (q.options || []).find((o) => (o._id || o.id) === oid))
+        .filter(Boolean)
+        .map((o) => root.stripHtml(o.content));
+      items.push({
+        questionId: qid,
+        questionText: root.stripHtml(q.content),
+        type: q.type || "SINGLE_CHOICE",
+        correctOptionIds: corrVal,
+        correctOptionTexts: texts,
+        passed: true,
+      });
+    }
+    return items;
+  }
+
   function buildNextMultiSubset(options, triedComboKeys) {
     const ids = options.map((o) => o._id || o.id).filter(Boolean);
     const n = ids.length;
@@ -116,7 +138,20 @@
 
     renderVideoInspector(rawQuestions, correctMap, wrongMap);
 
+    const enterVidState = await root.getVideoState?.(500).catch(() => null);
+    root.logEvent?.("video_stage_enter", {
+      done: Boolean(vidProg.done),
+      watchPercent: vidProg.watchPercent ?? null,
+      questionCount: rawQuestions.length,
+      expectedVideoWatchTime: lesson?.expectedVideoWatchTime ?? null,
+      vidState: enterVidState,
+    });
+
     if (vidProg.done) {
+      const harvested = buildVideoAnswerItems(rawQuestions, correctMap);
+      if (harvested.length > 0) {
+        await root.saveAnswersToBank?.("video", lessonId, lesson, harvested);
+      }
       root.updatePill("Video already done, advancing...", "#22C55E", "video");
       let moved = false;
       for (let i = 0; i < 6; i++) {
@@ -135,6 +170,18 @@
       await root.sleep(500);
     }
 
+    // Lookup saved answers from Answer Bank before brute-force batch rounds
+    const normalizedQuestions = rawQuestions.map((q) => ({
+      id: q._id || q.id,
+      content: root.stripHtml(q.content),
+      options: (q.options || []).map((o) => ({
+        id: o._id || o.id,
+        text: root.stripHtml(o.content),
+      })),
+    }));
+    const bankMatches =
+      (await root.lookupAnswersFromBank?.("video", lessonId, lesson, normalizedQuestions)) || {};
+
     // Batch-retry answers directly against LMS /video API (NO AI needed, max ~4 POSTs total)
     let latestFinRes = null;
     let latestFinJson = null;
@@ -149,6 +196,13 @@
       pending.forEach((q) => {
         const qid = q._id || q.id;
         const opts = q.options || [];
+        if (round === 0 && bankMatches[qid]?.optionIds?.length) {
+          const validFromBank = bankMatches[qid].optionIds.filter((id) => !wrongMap[qid].has(id));
+          if (validFromBank.length > 0) {
+            pickedMap[qid] = validFromBank;
+            return;
+          }
+        }
         const nextSingle = opts.map((o) => o._id || o.id).find((id) => !wrongMap[qid].has(id));
         if (nextSingle && q.type !== "MULTIPLE_CHOICE") {
           pickedMap[qid] = [nextSingle];
@@ -189,10 +243,25 @@
       });
       renderVideoInspector(rawQuestions, correctMap, wrongMap);
 
+      const roundVid = json?.data?.progress?.components?.video || {};
+      root.logEvent?.("video_batch_round", {
+        round: round + 1,
+        sentCount: batchAnswers.length,
+        status: res?.status ?? null,
+        done: Boolean(roundVid.done),
+        watchPercent: roundVid.watchPercent ?? null,
+        correctCount: correctIds.length,
+      });
+
       if (json?.data?.progress?.components?.video?.done) {
         break;
       }
       await root.sleep(1800);
+    }
+
+    const solvedItems = buildVideoAnswerItems(rawQuestions, correctMap);
+    if (solvedItems.length > 0) {
+      await root.saveAnswersToBank?.("video", lessonId, lesson, solvedItems);
     }
 
     let finRes = latestFinRes;
@@ -210,19 +279,64 @@
     }
 
     const expectedSec = Number(lesson?.expectedVideoWatchTime || 0);
-    for (let waitIdx = 0; waitIdx < 4; waitIdx++) {
-      if (finVid.done) break;
-      if (!root.state.config.autoEnabled) return;
-      if ((finVid.watchPercent ?? 0) < 100 || (finVid.correctQuestionIds || []).length < rawQuestions.length) {
+    const startedAtKey = `lms_bd_vid_start_${lessonId}`;
+    let startedAt = Number(sessionStorage.getItem(startedAtKey) || 0);
+    if (!startedAt) {
+      startedAt = Date.now();
+      try {
+        sessionStorage.setItem(startedAtKey, String(startedAt));
+      } catch {}
+    }
+
+    let vidState = await root.getVideoState?.(800).catch(() => null);
+    let duration = Number(vidState?.duration || lesson?.video?.duration || lesson?.duration || 0);
+    let quarterSec = duration > 0 ? Math.ceil(duration / 4) : 0;
+    let maxWaitSec = Math.min(600, Math.max(expectedSec, quarterSec, 60) + 60);
+    let flushed30s = false;
+
+    while (!finVid.done && root.state.config.autoEnabled) {
+      if ((finVid.correctQuestionIds || []).length < rawQuestions.length) {
         break;
       }
-      if (root.findPageButton(/Hoàn thành chặng|Bài đọc|Trắc nghiệm/i)) {
-        finVid.done = true;
+
+      if (!duration) {
+        vidState = await root.getVideoState?.(600).catch(() => null);
+        if (vidState?.duration > 0) {
+          duration = Number(vidState.duration);
+          quarterSec = duration > 0 ? Math.ceil(duration / 4) : 0;
+          maxWaitSec = Math.min(600, Math.max(expectedSec, quarterSec, 60) + 60);
+        }
+      }
+
+      const elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
+      if (elapsedSec >= maxWaitSec) {
         break;
       }
-      root.updatePill(`Video: 100% & OK — chờ server duyệt (${(waitIdx + 1) * 12}s)...`, "#F59E0B", "video");
-      await root.sleep(12000);
+
+      const targetSec = Math.max(expectedSec, quarterSec, 60);
+      root.logEvent?.("video_wait_tick", {
+        elapsedSec,
+        targetSec,
+        done: Boolean(finVid.done),
+        watchPercent: finVid.watchPercent ?? null,
+        correctCount: (finVid.correctQuestionIds || []).length,
+        videoDuration: duration,
+      });
+      if (!flushed30s && elapsedSec >= 30) {
+        flushed30s = true;
+        root.logFlush?.("video_waiting_30s");
+      }
+
+      root.updatePill(
+        `Video: Đã pass ${rawQuestions.length}/${rawQuestions.length} câu — chờ server duyệt (${elapsedSec}s/${targetSec}s)...`,
+        "#F59E0B",
+        "video",
+      );
+
+      const waitMs = elapsedSec >= Math.max(0, targetSec - 20) ? 5000 : 10000;
+      await root.sleep(waitMs);
       if (!root.state.config.autoEnabled) return;
+
       ({ res: finRes, json: finJson } = await postVideoProgressSafe(lessonId, {
         answers: [],
         watchPercent: 100,
@@ -239,19 +353,21 @@
     );
 
     if (finRes?.ok && videoDone) {
-      const reloadKey = `lms_bd_vid_reloaded_${lessonId}`;
-      if (sessionStorage.getItem(reloadKey) !== "1") {
-        sessionStorage.setItem(reloadKey, "1");
-        root.updatePill(`Video done (${finRes.status} | ${finalWp}%), reloading...`, "#22C55E", "video");
-        await root.sleep(600);
+      const moved = await root.moveToNextStageOrLesson("video");
+      if (moved && root.detectActiveStage() !== "video") {
+        return;
+      }
+      const reloadCntKey = `lms_bd_vid_reload_cnt_${lessonId}`;
+      const reloadCnt = Number(sessionStorage.getItem(reloadCntKey) || 0);
+      if (reloadCnt < 2) {
+        sessionStorage.setItem(reloadCntKey, String(reloadCnt + 1));
+        root.updatePill(`Video done (${finRes.status} | ${finalWp}%), đang tự chuyển chặng...`, "#22C55E", "video");
+        await root.logFlush?.("video_done_before_reload");
+        await root.sleep(500);
         location.reload();
         return;
       }
-      root.updatePill("Video done, advancing...", "#22C55E", "video");
-      const moved = await root.moveToNextStageOrLesson("video");
-      if (!moved || root.detectActiveStage() === "video") {
-        root.state.blockedStageKeys.add(`${lessonId}:video`);
-      }
+      root.state.blockedStageKeys.add(`${lessonId}:video`);
     } else {
       throw new Error(
         `Video finalize failed (status=${finRes?.status ?? "-"}, done=${videoDone}, wp=${finalWp}, correct=${corrCount}/${rawQuestions.length}, msg=${finJson?.message || "-"}).`,
