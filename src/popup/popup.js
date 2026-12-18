@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  document.getElementById("extension-version").textContent = `v${chrome.runtime.getManifest().version}`;
   "use strict";
 
   const toggleAutoEnabled = document.getElementById("toggle-auto-enabled");
@@ -8,6 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const toggleDebugLog = document.getElementById("toggle-debug-log");
   const binStatsLine = document.getElementById("bin-stats-line");
   const btnScanAnswers = document.getElementById("btn-scan-answers");
+  const btnScanAssignment = document.getElementById("btn-scan-assignment");
   const btnExportLog = document.getElementById("btn-export-log");
   const btnClearBin = document.getElementById("btn-clear-bin");
   const btnExportAnswers = document.getElementById("btn-export-answers");
@@ -190,6 +192,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.lms_bd_answer_bank_v1) refreshBinStats();
     if (area === "local" && changes.runtimeStatus?.newValue?.text) {
       setBanner(`Trang LMS: ${changes.runtimeStatus.newValue.text}`, "");
     }
@@ -248,6 +251,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     } finally {
       btnScanAnswers.disabled = false;
       refreshBinStats();
+    }
+  });
+
+  btnScanAssignment.addEventListener("click", async () => {
+    btnScanAssignment.disabled = true;
+    try {
+      const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+      const tab = tabs?.[0];
+      if (!tab?.id || !/rikkei\.edu\.vn/i.test(tab.url || "")) {
+        setBanner("Hãy mở trang Bài tập (BTVN) trên rikkei.edu.vn để quét đề.", "warn");
+        return;
+      }
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => window.postMessage({ source: "LMS_BD_SCAN_ASSIGNMENT" }, "*"),
+      });
+      setBanner("Đang quét nội dung đề bài tập và xuất file .md...", "ok");
+    } catch (e) {
+      setBanner(`Lỗi quét đề: ${e.message}`, "err");
+    } finally {
+      btnScanAssignment.disabled = false;
     }
   });
 
@@ -317,7 +341,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const resp = await sendBg({ type: "LMS_BD_ANSWERS_EXPORT" });
       if (!resp?.ok) throw new Error(resp?.error || "Xuất answers thất bại");
       setBanner(
-        `Đã tải ${resp.filename} (${resp.totalLessons} bài, ${resp.totalQuestions} câu) — chép vào src/data/answers.json để lưu vào dự án.`,
+        `Bắt đầu tải ${resp.filename} (${resp.totalLessons} bài, ${resp.totalQuestions} câu).`,
         "ok",
       );
     } catch (e) {
@@ -326,6 +350,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       btnExportAnswers.disabled = false;
       refreshBinStats();
     }
+  });
+
+  globalThis.lmsBindAnswerImport(document.getElementById("btn-import-answers"), document.body, sendBg, (result) => {
+    setBanner(`Đã nhập JSON. Kho có ${result.answerLessons} bài (${result.answerQuestions} câu).`, "ok");
+    refreshBinStats();
   });
 
   btnPinUi.addEventListener("click", () => {

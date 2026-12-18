@@ -45,6 +45,13 @@
     });
   }
 
+  async function refreshStats() {
+    const resp = await sendBg({ type: "LMS_BD_ANSWERS_STATS" }).catch(() => null);
+    if (resp?.ok && els?.statsLine) {
+      els.statsLine.textContent = `Bin: ${resp.binCount} bài · Đáp án: ${resp.answerLessons} bài (${resp.answerQuestions} câu)`;
+    }
+  }
+
   function ensurePanelMounted() {
     if (hostEl && hostEl.isConnected) return;
     if (!document.body) return;
@@ -100,7 +107,7 @@
         font-size: 13px;
         color: #f1f5f9;
       }
-      .brand svg { color: #38bdf8; flex-shrink: 0; }
+      .brand img { flex-shrink: 0; }
       .hdr-actions { display: flex; align-items: center; gap: 4px; }
       .hdr-btn {
         min-width: 28px;
@@ -119,8 +126,13 @@
       }
       .hdr-btn:hover { background: #1e293b; color: #f1f5f9; border-color: #334155; }
       .hdr-btn.close:hover { background: #7f1d1d; color: #fecaca; border-color: #991b1b; }
-      .body { padding: 11px; display: flex; flex-direction: column; gap: 9px; }
+      .body { padding: 11px; display: flex; flex-direction: column; gap: 8px; max-height: min(70vh, 600px); overflow: auto; }
       .body.collapsed { display: none; }
+      .control-group { flex: none; border: 1px solid #25344f; border-radius: 8px; background: #101929; }
+      .control-group > summary { padding: 8px 10px; font-weight: 600; cursor: pointer; border-radius: inherit; }
+      .control-group > summary:hover { background: #1a263d; }
+      .control-group > summary:focus-visible, .switch:focus-within .slider { outline: 2px solid #38bdf8; outline-offset: 2px; }
+      .group-content { display: flex; flex-direction: column; gap: 8px; padding: 0 9px 9px; }
       .row {
         display: flex;
         align-items: center;
@@ -209,7 +221,7 @@
     card.innerHTML = `
       <div class="hdr" id="hdr">
         <div class="brand">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          <img src="${chrome.runtime.getURL("assets/icons/icon32.png")}" width="20" height="20" alt="" />
           <span>LMS Breakdown</span>
         </div>
         <div class="hdr-actions">
@@ -219,65 +231,81 @@
       </div>
       <div class="body" id="body">
         <div class="row">
-          <span class="row-label">Tự động chạy LMS</span>
+          <label class="row-label" for="chk-auto">Tự động chạy LMS</label>
           <label class="switch">
             <input type="checkbox" id="chk-auto" />
             <span class="slider"></span>
           </label>
         </div>
-        <div class="row">
-          <span class="row-label">Bật CORS tự động</span>
-          <label class="switch">
-            <input type="checkbox" id="chk-cors" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="row">
-          <span class="row-label">Mở khóa tua Video</span>
-          <label class="switch">
-            <input type="checkbox" id="chk-unlock-seek" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="row">
-          <span class="row-label">Ghi log vào Bin</span>
-          <label class="switch">
-            <input type="checkbox" id="chk-debug-log" />
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="field">
-          <label class="field-lbl" for="inp-url">9Router Base URL</label>
-          <input class="inp" id="inp-url" type="url" placeholder="http://localhost:20128/v1" spellcheck="false" />
-        </div>
-        <div class="field">
-          <label class="field-lbl" for="inp-key">API Key 9Router (tùy chọn)</label>
-          <div class="flex-gap">
-            <input class="inp" id="inp-key" type="password" placeholder="sk-..." spellcheck="false" />
-            <button type="button" class="btn sec" id="btn-eye" style="padding:0 9px;">Hiện</button>
+        <details class="control-group">
+          <summary>Thiết lập 9Router</summary>
+          <div class="group-content">
+            <div class="row">
+              <label class="row-label" for="chk-cors">Bật CORS tự động</label>
+              <label class="switch">
+                <input type="checkbox" id="chk-cors" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="inp-url">9Router Base URL</label>
+              <input class="inp" id="inp-url" type="url" placeholder="http://localhost:20128/v1" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="inp-key">API Key 9Router (tùy chọn)</label>
+              <div class="flex-gap">
+                <input class="inp" id="inp-key" type="password" placeholder="sk-..." spellcheck="false" />
+                <button type="button" class="btn sec" id="btn-eye" style="padding:0 9px;">Hiện</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-lbl" for="sel-model">Combo / Model</label>
+              <div class="flex-gap">
+                <select class="sel" id="sel-model"></select>
+                <button type="button" class="btn" id="btn-sync">Sync</button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="field">
-          <label class="field-lbl" for="sel-model">Combo / Model</label>
-          <div class="flex-gap">
-            <select class="sel" id="sel-model"></select>
-            <button type="button" class="btn" id="btn-sync">Sync</button>
+        </details>
+        <details class="control-group">
+          <summary>Kho đáp án</summary>
+          <div class="group-content">
+            <div class="stats-line" id="stats-line"></div>
+            <button type="button" class="btn" id="btn-scan-answers">Quét đáp án</button>
+            <div class="flex-gap">
+              <button type="button" class="btn sec" id="btn-import-answers" style="flex:1;">Nhập JSON</button>
+              <button type="button" class="btn sec" id="btn-export-answers" style="flex:1;">Tải Answers</button>
+            </div>
           </div>
-        </div>
-        <div class="stats-line" id="stats-line">Bin: 0 bài · Đáp án: 0 bài</div>
-        <div class="flex-gap">
-          <button type="button" class="btn sec" id="btn-run-now" style="flex:1;">Chạy lại ngay</button>
-          <button type="button" class="btn sec" id="btn-scan-answers" style="flex:1;">Quét đáp án</button>
-        </div>
-        <div class="flex-gap">
-          <button type="button" class="btn sec" id="btn-export-log" style="flex:1;">Tải Log Bin</button>
-          <button type="button" class="btn danger" id="btn-clear-bin" style="flex:1;">Xóa Bin</button>
-        </div>
-        <div class="flex-gap">
-          <button type="button" class="btn sec" id="btn-export-answers" style="flex:1;">Tải Answers</button>
-          <button type="button" class="btn sec" id="btn-open-docs" style="flex:1;">Xem Doc</button>
-        </div>
-        <div class="status" id="status-box">Sẵn sàng</div>
+        </details>
+        <details class="control-group">
+          <summary>Công cụ học tập</summary>
+          <div class="group-content">
+            <div class="row">
+              <label class="row-label" for="chk-unlock-seek">Mở khóa tua Video</label>
+              <label class="switch"><input type="checkbox" id="chk-unlock-seek" /><span class="slider"></span></label>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn sec" id="btn-run-now" style="flex:1;">Chạy lại ngay</button>
+              <button type="button" class="btn sec" id="btn-scan-assignment" style="flex:1;">Quét đề BTVN (.md)</button>
+            </div>
+          </div>
+        </details>
+        <details class="control-group">
+          <summary>Nhật ký &amp; trợ giúp</summary>
+          <div class="group-content">
+            <div class="row">
+              <label class="row-label" for="chk-debug-log">Ghi log vào Bin</label>
+              <label class="switch"><input type="checkbox" id="chk-debug-log" /><span class="slider"></span></label>
+            </div>
+            <div class="flex-gap">
+              <button type="button" class="btn sec" id="btn-export-log" style="flex:1;">Tải Log Bin</button>
+              <button type="button" class="btn danger" id="btn-clear-bin" style="flex:1;">Xóa Bin</button>
+            </div>
+            <button type="button" class="btn sec" id="btn-open-docs">Xem tài liệu</button>
+          </div>
+        </details>
+        <div class="status" id="status-box" role="status">Sẵn sàng</div>
       </div>
     `;
 
@@ -326,6 +354,7 @@
       btnClearBin: shadow.getElementById("btn-clear-bin"),
       btnExportAnswers: shadow.getElementById("btn-export-answers"),
       btnOpenDocs: shadow.getElementById("btn-open-docs"),
+      btnScanAssignment: shadow.getElementById("btn-scan-assignment"),
       statsLine: shadow.getElementById("stats-line"),
       binModal: shadow.getElementById("bin-modal"),
       binList: shadow.getElementById("bin-list"),
@@ -432,13 +461,6 @@
       setStatus("Đã gửi lệnh chạy lại trên tab hiện tại.", "ok");
     });
 
-    const refreshStats = async () => {
-      const resp = await sendBg({ type: "LMS_BD_ANSWERS_STATS" }).catch(() => null);
-      if (resp?.ok && els?.statsLine) {
-        els.statsLine.textContent = `Bin: ${resp.binCount} bài · Đáp án: ${resp.answerLessons} bài (${resp.answerQuestions} câu)`;
-      }
-    };
-
     els.btnExportLog.addEventListener("click", async () => {
       els.btnExportLog.disabled = true;
       setStatus("Đang tải hàng loạt log trong Bin...");
@@ -542,13 +564,18 @@
       try {
         const resp = await sendBg({ type: "LMS_BD_ANSWERS_EXPORT" });
         if (!resp?.ok) throw new Error(resp?.error || "Xuất answers thất bại");
-        setStatus(`Đã tải ${resp.filename} (${resp.totalLessons} bài, ${resp.totalQuestions} câu).`, "ok");
+        setStatus(`Bắt đầu tải ${resp.filename} (${resp.totalLessons} bài, ${resp.totalQuestions} câu).`, "ok");
       } catch (e) {
         setStatus(`Lỗi tải Answers: ${e.message}`, "err");
       } finally {
         els.btnExportAnswers.disabled = false;
         refreshStats();
       }
+    });
+
+    globalThis.lmsBindAnswerImport(shadow.getElementById("btn-import-answers"), shadow, sendBg, (result) => {
+      setStatus(`Đã nhập JSON. Kho có ${result.answerLessons} bài (${result.answerQuestions} câu).`, "ok");
+      refreshStats();
     });
 
     refreshStats();
@@ -570,6 +597,23 @@
       window.postMessage({ source: "LMS_BD_START_SCAN", mode: "course" }, "*");
     });
 
+    let scanningAssignment = false;
+    els.btnScanAssignment.addEventListener("click", () => {
+      if (!/rikkei\.edu\.vn/i.test(location.hostname)) {
+        setStatus("Hãy mở trang rikkei.edu.vn để quét đề bài tập.", "err");
+        return;
+      }
+      if (scanningAssignment) {
+        window.postMessage({ source: "LMS_BD_STOP_ASSIGNMENT_SCAN" }, "*");
+        setStatus("Đang dừng quét đề...");
+        return;
+      }
+      scanningAssignment = true;
+      els.btnScanAssignment.textContent = "Dừng quét đề";
+      setStatus("Đang quét nội dung đề bài tập...");
+      window.postMessage({ source: "LMS_BD_SCAN_ASSIGNMENT" }, "*");
+    });
+
     els.btnOpenDocs.addEventListener("click", () => {
       sendBg({ type: "LMS_BD_OPEN_DOCS" }).catch(() => {});
     });
@@ -582,6 +626,16 @@
         scanning = false;
         els.btnScanAnswers.textContent = "Quét đáp án";
         refreshStats();
+      }
+    });
+
+    window.addEventListener("message", (ev) => {
+      if (ev.source !== window || ev.data?.source !== "LMS_BD_ASSIGNMENT_PROGRESS") return;
+      const d = ev.data;
+      if (d.status) setStatus(d.status, d.error ? "err" : d.done ? "ok" : "");
+      if (d.done) {
+        scanningAssignment = false;
+        els.btnScanAssignment.textContent = "Quét đề BTVN (.md)";
       }
     });
 
@@ -706,7 +760,9 @@
       if (area !== "local") return;
       let shouldApplyUi = false;
       for (const [k, v] of Object.entries(changes)) {
-        if (k === "runtimeStatus") {
+        if (k === "lms_bd_answer_bank_v1") {
+          if (els) refreshStats();
+        } else if (k === "runtimeStatus") {
           if (v.newValue?.text && els) setStatus(`LMS: ${v.newValue.text}`);
         } else {
           cfg[k] = v.newValue;

@@ -1,6 +1,6 @@
-# LMS Breakdown (v4.0.0)
+# LMS Breakdown (v5.0.0)
 
-![LMS Breakdown Banner](assets/banner.jpg)
+![Logo LMS Breakdown](assets/icons/icon128.png)
 
 Extension Manifest V3 cho Microsoft Edge / Google Chrome hỗ trợ tự động hoàn thành trọn bộ 3 chặng học tập (**Video → Bài đọc → Trắc nghiệm → Chuyển bài**) trên `lms-student.rikkei.edu.vn`, tích hợp sẵn **CORS bridge cho 9Router** và bảng theo dõi trực quan ngay trên trang.
 
@@ -14,7 +14,17 @@ Extension Manifest V3 cho Microsoft Edge / Google Chrome hỗ trợ tự động
 
 ---
 
-## Tính năng chính (v4.0.0)
+## Mới trong v5.0.0
+
+- Popup và bảng ghim gom các tùy chọn vào nhóm thu gọn. Mở **Kho đáp án** để quét, nhập hoặc tải file JSON.
+- Tiện ích lưu đáp án vào trình duyệt ngay trong lúc quét. Khi quét xong hoặc dừng với dữ liệu đã lưu, tiện ích xuất lại `Downloads/bin/answers.json`. Dùng **Tải Answers** để xuất theo yêu cầu.
+- Bấm **Nhập JSON**, chọn file `answers.json` rồi xác nhận để gộp kho từ bản sao lưu hoặc máy khác. Khi một câu đã có trong kho trình duyệt, bản có thời gian cập nhật mới hơn được giữ lại.
+
+- **Quét đề BTVN (.md)** từ popup hoặc bảng ghim. Mở danh sách BTVN của buổi hoặc chi tiết một bài, rồi bấm nút quét để tải đề về máy.
+- Mỗi bài có một tệp Markdown trong `Downloads/btvn/`. Khi quét danh sách có nhiều bài, tiện ích tạo thêm `_Tong_hop_BTVN.md`. Dùng **Dừng quét đề** trên bảng ghim để dừng quét danh sách.
+- Kho đáp án AI-Driven đi kèm có **396 câu thuộc 36 bài** ở các Session 01, 03, 05, 07, 11, 13, 15, 17 và 19. Để đóng gói một kho khác, đặt file xuất tại `src/data/answers.json` trước khi build.
+
+## Tính năng chính
 
 ### 1. Chặng Video (Không tốn token AI)
 - Tự gọi `POST /open` khi bài chưa có progress.
@@ -48,11 +58,12 @@ lms-breakdown/
 ├── README.md                     # Tài liệu hướng dẫn sử dụng
 ├── assets/icons/                 # Bộ icon 16, 32, 48, 128px
 ├── scripts/
-│   ├── package_extension.py      # Đóng gói release zip (lms-breakdown-v4.0.0.zip)
+│   ├── package_extension.py      # Đóng gói ZIP theo phiên bản trong manifest.json
 │   └── console/                  # Bản script chạy lẻ qua DevTools Console (tham khảo)
 └── src/
     ├── background/
     │   └── background.js         # 9Router CORS proxy, sync models, inject tab sẵn
+    ├── data/answers.json         # Kho đáp án đóng gói
     ├── content/
     │   ├── page-bridge.js        # MAIN world fetch hook (/video, /reading, /quiz)
     │   ├── lms-shared.js         # Helpers chung, API, phát hiện chặng, chuyển bài
@@ -60,6 +71,7 @@ lms-breakdown/
     │   ├── lms-video.js          # Tự động chặng Video (0-AI batch retry)
     │   ├── lms-reading.js        # Tự động chặng Bài đọc (90% + 9Router + Tiptap)
     │   ├── lms-quiz.js           # Tự động chặng Quiz (anti-shuffle + 2-fail guard)
+    │   ├── lms-assignment.js     # Quét đề BTVN và xuất Markdown
     │   ├── auto-runner.js        # Vòng lặp điều phối tự động
     │   └── pinned-panel.js       # Bảng điều khiển ghim trên trang LMS
     └── popup/
@@ -73,11 +85,13 @@ lms-breakdown/
 ## Hướng dẫn cài đặt & sử dụng
 
 ### Bước 1: Cài đặt Extension
-1. Mở Microsoft Edge (`edge://extensions/`) hoặc Google Chrome (`chrome://extensions/`).
-2. Bật **Developer mode** (Chế độ dành cho nhà phát triển).
-3. Bấm **Load unpacked** (Tải phần mở rộng đã giải nén) và chọn thư mục `F:\Build\lms-breakdown`.
+1. Tải [lms-breakdown-v5.0.0.zip](https://github.com/personal3103/lms-breakdown/releases/download/v5.0.0/lms-breakdown-v5.0.0.zip) và giải nén vào một thư mục cố định.
+2. Mở Microsoft Edge (`edge://extensions/`) hoặc Google Chrome (`chrome://extensions/`), rồi bật **Developer mode**.
+3. Bấm **Load unpacked** và chọn thư mục chứa `manifest.json`. Nếu tiện ích đã được cài từ chính thư mục đó, bấm **Reload**. Tải lại tab LMS đang mở.
 
-### Bước 2: Cấu hình 9Router
+Để giữ đáp án đã quét trong một bản cài cũ, cập nhật chính thư mục đang được Edge hoặc Chrome dùng, rồi bấm **Reload**. Sau đó dùng **Kho đáp án → Tải Answers** nếu cần chuyển kho sang bản cài ở thư mục khác.
+
+### Bước 2: Cấu hình 9Router khi cần dùng AI
 1. Đảm bảo **9Router Proxy** đang chạy trên máy (mặc định `http://localhost:20128/v1`).
 2. Bấm icon **LMS Breakdown** trên thanh công cụ trình duyệt:
    - Kiểm tra **9Router Base URL** và nhập **API Key 9Router**.
@@ -99,4 +113,4 @@ lms-breakdown/
 python scripts/package_extension.py
 ```
 
-Lệnh trên sẽ tạo tệp `lms-breakdown-v4.0.0.zip` tại thư mục gốc dự án.
+Lệnh trên sẽ tạo tệp `lms-breakdown-v5.0.0.zip` tại thư mục gốc dự án.

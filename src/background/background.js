@@ -190,7 +190,9 @@ async function injectScriptsToExistingTabs() {
             "src/content/lms-reading.js",
             "src/content/lms-quiz.js",
             "src/content/lms-scanner.js",
+            "src/content/lms-assignment.js",
             "src/content/auto-runner.js",
+            "src/shared/answer-import.js",
             "src/content/pinned-panel.js",
           ],
         })
@@ -400,9 +402,8 @@ async function handleLogInit(msg) {
   });
 }
 
-async function downloadJsonFile(filename, jsonObj) {
-  const jsonStr = JSON.stringify(jsonObj, null, 2);
-  const dataUrl = `data:application/json;charset=utf-8;base64,${utf8ToBase64(jsonStr)}`;
+async function downloadTextFile(filename, textContent, mimeType = "text/plain") {
+  const dataUrl = `data:${mimeType};charset=utf-8;base64,${utf8ToBase64(String(textContent || ""))}`;
 
   const tryDownload = (targetName) =>
     new Promise((resolve, reject) => {
@@ -432,6 +433,21 @@ async function downloadJsonFile(filename, jsonObj) {
     }
     throw err;
   }
+}
+
+async function downloadJsonFile(filename, jsonObj) {
+  return downloadTextFile(filename, JSON.stringify(jsonObj, null, 2), "application/json");
+}
+
+async function handleExportMarkdown(msg) {
+  const content = String(msg?.content || "");
+  if (!content.trim()) {
+    return { ok: false, error: "Nội dung Markdown trống." };
+  }
+  let filename = String(msg?.filename || "btvn/bai_tap.md").trim();
+  if (!/\.md$/i.test(filename)) filename += ".md";
+  const dl = await downloadTextFile(filename, content, "text/markdown");
+  return { ok: true, filename: dl.filename };
 }
 
 async function handleLogAppend(msg) {
@@ -601,9 +617,11 @@ async function getMergedAnswerBank() {
   ]);
   const merged = cloneAnswerBank(bundled);
   const runtime = storedRes?.[ANSWER_BANK_KEY];
-  if (!runtime || typeof runtime !== "object" || !runtime.lessons) {
-    return merged;
-  }
+  return mergeAnswerBanks(merged, runtime);
+}
+
+function mergeAnswerBanks(merged, runtime, preferNewer = false) {
+  if (!runtime?.lessons) return merged;
   merged.updatedAt = runtime.updatedAt || merged.updatedAt;
   for (const [lessonId, lData] of Object.entries(runtime.lessons)) {
     if (!lData || typeof lData !== "object") continue;
@@ -627,7 +645,10 @@ async function getMergedAnswerBank() {
       if (!targetStage.questions) targetStage.questions = {};
       if (stData.quizId) targetStage.quizId = stData.quizId;
       for (const [qId, qEntry] of Object.entries(stData.questions || {})) {
-        if (qEntry) targetStage.questions[qId] = qEntry;
+        const current = targetStage.questions[qId];
+        if (qEntry && (!preferNewer || !current || (qEntry.updatedAt || "") > (current.updatedAt || ""))) {
+          targetStage.questions[qId] = qEntry;
+        }
       }
     }
   }
@@ -806,16 +827,98 @@ async function handleAnswersStats() {
   };
 }
 
-async function handleAnswersExport() {
+function validateImportedAnswers(bank) {
+  const isRecord = (value) => value && typeof value === "object" && !Array.isArray(value);
+  const isId = (value) => typeof value === "string" && /^[\w-]+$/.test(value) && !Object.hasOwn(Object.prototype, value) && value !== "prototype";
+  const strings = (value) => Array.isArray(value) && value.every((item) => typeof item === "string");
+  const optionalStrings = (object, keys) => keys.every((key) => object[key] == null || typeof object[key] === "string");
+  const fail = () => { throw new Error("File answers.json không đúng định dạng kho đáp án phiên bản 1."); };
+  if (!isRecord(bank) || bank.version !== 1 || !isRecord(bank.lessons)) fail();
+  for (const [lessonId, lesson] of Object.entries(bank.lessons)) {
+    if (!isId(lessonId) || !isRecord(lesson) || lesson.lessonId !== lessonId || !isRecord(lesson.stages) ||
+      !optionalStrings(lesson, ["courseId", "sessionLabel", "lessonName", "updatedAt"])) fail();
+    for (const [stage, data] of Object.entries(lesson.stages)) {
+      if (!["video", "read", "quiz"].includes(stage) || !isRecord(data) || !isRecord(data.questions) ||
+        !optionalStrings(data, ["quizId"])) fail();
+      for (const [questionId, entry] of Object.entries(data.questions)) {
+        if (!isId(questionId) || !isRecord(entry) || entry.questionId !== questionId ||
+          !strings(entry.correctOptionIds) || !strings(entry.correctOptionTexts) ||
+          typeof entry.answer !== "string" || typeof entry.questionText !== "string" ||
+          typeof entry.passed !== "boolean" || (entry.score != null && !Number.isFinite(entry.score)) ||
+          !optionalStrings(entry, ["type", "updatedAt"])) fail();
+      }
+    }
+  }
+  if (countBankQuestions(bank) === 0) throw new Error("File không có đáp án để nhập.");
+}
+
+async function handleAnswersImport(bank) {
+  validateImportedAnswers(bank);
+  await enqueueAnswerOp(async () => {
+    const merged = mergeAnswerBanks(await getMergedAnswerBank(), bank, true);
+    merged.updatedAt = new Date().toISOString();
+    await chrome.storage.local.set({ [ANSWER_BANK_KEY]: merged });
+  });
+  return handleAnswersStats();
+}
+
+const ANSWER_DOWNLOAD_PATH = "bin/answers.json";
+const DOWNLOAD_DOCUMENT = "src/background/download.html";
+let openingDownloadDocument;
+let answerExportQueue = Promise.resolve();
+
+async function ensureDownloadDocument() {
+  if (!openingDownloadDocument) {
+    openingDownloadDocument = (async () => {
+      const url = chrome.runtime.getURL(DOWNLOAD_DOCUMENT);
+      const exists = chrome.runtime.getContexts
+        ? (await chrome.runtime.getContexts({ contextTypes: ["OFFSCREEN_DOCUMENT"], documentUrls: [url] })).length > 0
+        : (await self.clients.matchAll()).some((client) => client.url === url);
+      if (!exists) {
+        await chrome.offscreen.createDocument({
+          url: DOWNLOAD_DOCUMENT,
+          reasons: ["BLOBS"],
+          justification: "Create a downloadable JSON file from the local answer bank.",
+        });
+      }
+    })().finally(() => { openingDownloadDocument = undefined; });
+  }
+  await openingDownloadDocument;
+}
+
+async function exportAnswersFile() {
   const bank = await getMergedAnswerBank();
-  const dl = await downloadJsonFile("bin/answers.json", bank);
+  await ensureDownloadDocument();
+  const response = await chrome.runtime.sendMessage({ target: "answer-download", text: JSON.stringify(bank, null, 2) });
+  const url = response?.url;
+  if (!url) throw new Error("Không tạo được file answers.json.");
+  try {
+    await chrome.downloads.download({ url, filename: ANSWER_DOWNLOAD_PATH, conflictAction: "overwrite", saveAs: false });
+  } catch (error) {
+    chrome.runtime.sendMessage({ target: "answer-download", revoke: url }).catch(() => {});
+    throw error;
+  }
   return {
     ok: true,
-    filename: dl.filename,
+    filename: ANSWER_DOWNLOAD_PATH,
     totalLessons: Object.keys(bank.lessons || {}).length,
     totalQuestions: countBankQuestions(bank),
   };
 }
+
+function handleAnswersExport() {
+  const next = answerExportQueue.then(exportAnswersFile);
+  answerExportQueue = next.catch(() => {});
+  return next;
+}
+
+chrome.downloads.onChanged.addListener(async ({ id, state }) => {
+  if (state?.current !== "complete" && state?.current !== "interrupted") return;
+  const [download] = await chrome.downloads.search({ id }).catch(() => []);
+  if (download?.url?.startsWith(`blob:${chrome.runtime.getURL("")}`)) {
+    chrome.runtime.sendMessage({ target: "answer-download", revoke: download.url }).catch(() => {});
+  }
+});
 
 chrome.runtime.onInstalled.addListener(() => {
   injectScriptsToExistingTabs();
@@ -865,7 +968,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
           return sendResponse({ ok: false, error: "Chỉ hỗ trợ trang rikkei.edu.vn." });
         }
         return chrome.scripting
-          .executeScript({ target: { tabId: msg.tabId }, files: ["src/content/pinned-panel.js"] })
+          .executeScript({ target: { tabId: msg.tabId }, files: ["src/shared/answer-import.js", "src/content/pinned-panel.js"] })
           .then(() => sendResponse({ ok: true }));
       })
       .catch((e) => sendResponse({ ok: false, error: e.message }));
@@ -937,6 +1040,20 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 
   if (msg.type === "LMS_BD_ANSWERS_EXPORT") {
     handleAnswersExport()
+      .then((res) => sendResponse(res))
+      .catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
+
+  if (msg.type === "LMS_BD_ANSWERS_IMPORT") {
+    handleAnswersImport(msg.bank)
+      .then((res) => sendResponse(res))
+      .catch((e) => sendResponse({ ok: false, error: e.message }));
+    return true;
+  }
+
+  if (msg.type === "LMS_BD_EXPORT_MARKDOWN") {
+    handleExportMarkdown(msg)
       .then((res) => sendResponse(res))
       .catch((e) => sendResponse({ ok: false, error: e.message }));
     return true;

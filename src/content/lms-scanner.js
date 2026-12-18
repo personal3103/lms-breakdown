@@ -296,16 +296,7 @@
       });
     }
 
-    if (items.length > 0) {
-      await root.sendBg({
-        type: "LMS_BD_ANSWERS_SAVE",
-        lessonId,
-        meta,
-        stage: "video",
-        items,
-      });
-    }
-    return items.length;
+    return saveScannedAnswers({ lessonId, meta, stage: "video", items });
   }
 
   function cleanOfficialReadingHint(rawHint) {
@@ -351,16 +342,7 @@
       });
     }
 
-    if (items.length > 0) {
-      await root.sendBg({
-        type: "LMS_BD_ANSWERS_SAVE",
-        lessonId,
-        meta,
-        stage: "read",
-        items,
-      });
-    }
-    return items.length;
+    return saveScannedAnswers({ lessonId, meta, stage: "read", items });
   }
 
   async function solveCompletedQuizByDelta(lessonId, questions, initialMap) {
@@ -472,17 +454,14 @@
       });
     }
 
-    if (items.length > 0) {
-      await root.sendBg({
-        type: "LMS_BD_ANSWERS_SAVE",
-        lessonId,
-        meta,
-        stage: "quiz",
-        quizId,
-        items,
-      });
-    }
-    return items.length;
+    return saveScannedAnswers({ lessonId, meta, stage: "quiz", quizId, items });
+  }
+
+  async function saveScannedAnswers(payload) {
+    if (payload.items.length === 0) return 0;
+    const response = await root.sendBg({ type: "LMS_BD_ANSWERS_SAVE", ...payload });
+    if (!response?.ok) throw new Error(response?.error || "Không lưu được đáp án.");
+    return response.savedCount;
   }
 
   root.stopAnswerScanner = function () {
@@ -545,18 +524,31 @@
         await root.sleep(300);
       }
 
-      const finalStatus = scannerStopRequested
+      let finalStatus = scannerStopRequested
         ? `Đã dừng quét: ${scannedLessons}/${totalLessons} bài (${savedQuestions} câu).`
         : `Quét xong ${scannedLessons}/${totalLessons} bài — đã lưu ${savedQuestions} câu vào kho đáp án.`;
+      let exportError;
+      if (savedQuestions > 0) {
+        emitScanProgress({ running: true, status: "Đang cập nhật file answers.json…" });
+        try {
+          const result = await root.sendBg({ type: "LMS_BD_ANSWERS_EXPORT" });
+          if (!result?.ok) throw new Error(result?.error || "Không xuất được file.");
+          finalStatus += ` Đang tải ${result.filename}.`;
+        } catch (error) {
+          exportError = error.message;
+          finalStatus += " Xuất file gặp lỗi. Bấm Tải Answers để thử lại.";
+        }
+      }
       emitScanProgress({
         running: false,
         done: true,
         status: finalStatus,
+        error: exportError,
         scannedLessons,
         totalLessons,
         savedQuestions,
       });
-      root.updatePill?.(finalStatus, "#22C55E");
+      root.updatePill?.(finalStatus, exportError ? "#F59E0B" : "#22C55E");
       return { ok: true, scannedLessons, totalLessons, savedQuestions };
     } catch (e) {
       const errStatus = `Lỗi quét đáp án: ${e.message}`;

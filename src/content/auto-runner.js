@@ -60,6 +60,10 @@
       root.runAnswerScanner?.(ev.data.mode || "course");
     } else if (ev.data?.source === "LMS_BD_STOP_SCAN") {
       root.stopAnswerScanner?.();
+    } else if (ev.data?.source === "LMS_BD_SCAN_ASSIGNMENT") {
+      root.runAssignmentScanner?.();
+    } else if (ev.data?.source === "LMS_BD_STOP_ASSIGNMENT_SCAN") {
+      root.stopAssignmentScanner?.();
     }
   });
 
@@ -132,7 +136,7 @@
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "local") return;
       for (const [k, v] of Object.entries(changes)) {
-        root.state.config[k] = v.newValue;
+        if (k !== "lms_bd_answer_bank_v1") root.state.config[k] = v.newValue;
       }
       if (changes.pinnedUI && root.pill) {
         root.pill.style.display = root.getLessonId() && !root.state.config.pinnedUI ? "flex" : "none";

@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tài liệu LMS Breakdown v4.0.0</title>
+    <title>Tài liệu LMS Breakdown</title>
     <link rel="stylesheet" href="docs.css" />
   </head>
   <body>
     <div class="container">
       <header class="hero">
         <div class="hero-top">
-          <span class="badge">LMS Breakdown v4.0.0</span>
+          <span class="badge">LMS Breakdown</span>
           <span class="badge muted">Manifest V3 · rikkei.edu.vn</span>
         </div>
         <h1>Tài liệu Logic &amp; Chức năng Từng Nút</h1>
@@ -29,7 +29,7 @@
       </nav>
 
       <section id="arch" class="card">
-        <h2>1. Kiến trúc tổng thể (v4.0.0)</h2>
+        <h2>1. Kiến trúc tổng thể</h2>
         <div class="grid-2">
           <div class="subcard">
             <h3>MAIN World (<code>page-bridge.js</code>)</h3>
@@ -115,7 +115,7 @@
                 <li><strong>Quiz</strong>: Nếu bài đã hoàn thành (<code>done: true</code>, không bị khóa lượt khi thử lại), lấy từ <code>latestAnswers</code> hoặc dùng thuật toán <strong>thử từng câu so với mốc điểm gốc (Delta Probe)</strong> để tìm chính xác 100% đáp án mà không tốn token AI.</li>
               </ul>
             </li>
-            <li><strong>Kho đáp án 2 lớp</strong>: Dữ liệu học được lưu vào <code>chrome.storage.local</code> và gộp cùng file <code>src/data/answers.json</code> đóng gói trong dự án. Bấm <strong>Tải Answers</strong> để tải file <code>answers.json</code> về và chép đè vào <code>src/data/answers.json</code> nhằm đóng gói cố định vào mã nguồn.</li>
+            <li><strong>Kho đáp án</strong> gộp dữ liệu trên trình duyệt với file <code>src/data/answers.json</code> đi kèm. Mở nhóm <strong>Kho đáp án</strong> để tải file sao lưu hoặc nhập từ file JSON đã xuất.</li>
           </ul>
         </div>
       </section>
@@ -172,6 +172,11 @@
               <td>Quét nhanh toàn bộ các bài đã mở trong khóa học để trích xuất đáp án Video, Bài đọc (gợi ý đáp án) và Quiz vào Kho đáp án.</td>
             </tr>
             <tr>
+              <td><strong>Quét đề BTVN (.md)</strong></td>
+              <td>Popup / Bảng ghim</td>
+              <td>Xuất đề đang mở hoặc các đề trong danh sách BTVN của buổi ra <code>Downloads/btvn/</code>. Khi có nhiều bài, tiện ích tạo thêm <code>_Tong_hop_BTVN.md</code>. Có thể dừng quét từ bảng ghim.</td>
+            </tr>
+            <tr>
               <td><strong>Tải Answers</strong></td>
               <td>Popup / Bảng ghim</td>
               <td>Xuất toàn bộ Kho đáp án đã gộp (dự án + mới học) ra file <code>answers.json</code> để lưu vào <code>src/data/answers.json</code>.</td>
@@ -189,7 +194,7 @@
             <tr>
               <td><strong>Xem Doc</strong></td>
               <td>Popup / Bảng ghim</td>
-              <td>Mở trang tài liệu hướng dẫn toàn bộ logic và chức năng từng nút của phiên bản 4.0.0.</td>
+              <td>Mở trang tài liệu hướng dẫn logic và chức năng từng nút.</td>
             </tr>
             <tr>
               <td><strong>-10s / +15s / +60s / Cuối 98% / 1x–2.5x</strong></td>
@@ -204,7 +209,8 @@
         <h2>6. Quy trình dùng Log Bin &amp; Học đáp án</h2>
         <ol class="steps">
           <li>Bật <strong>Quét đáp án</strong> ở một bài bất kỳ trong khóa học để extension tự động đi qua các bài đã hoàn thành và lưu toàn bộ đáp án vào Kho đáp án.</li>
-          <li>Bấm <strong>Tải Answers</strong>, lấy file <code>answers.json</code> vừa tải về chép đè vào <code>src/data/answers.json</code> trong thư mục extension rồi Reload extension.</li>
+          <li>Sau khi quét và lưu được đáp án, tiện ích xuất lại <code>Downloads/bin/answers.json</code>. Bấm <strong>Tải Answers</strong> trong nhóm <strong>Kho đáp án</strong> để xuất theo yêu cầu.</li>
+          <li>Để dùng bản sao lưu từ máy khác, vào <strong>Kho đáp án → Nhập JSON</strong> và chọn file <code>answers.json</code> đã xuất.</li>
           <li>Về sau khi học lại từ đầu hoặc sang tài khoản khác, extension sẽ đối chiếu Kho đáp án trước: khớp câu nào là điền/tick ngay câu đó mà không tốn token AI.</li>
           <li>Khi cần debug một buổi học cụ thể, bấm <strong>Tải Log Bin</strong> để lấy tất cả file log JSON cùng lúc, hoặc bấm <strong>Xóa Bin</strong> để dọn theo từng buổi/bài.</li>
         </ol>
